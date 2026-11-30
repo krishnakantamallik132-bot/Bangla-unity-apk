@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="manifest" href="manifest.json">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>BANGLA UNITY — Organised by HNX MXCRO</title>
@@ -887,7 +886,7 @@
           var rawStr = safeRead(STORAGE_KEY);
           if (rawStr) return normalizeState(JSON.parse(rawStr));
         } catch (_) {}
-        return buildDefaultState();
+        return normalizestate({})
       }
 
       var state = loadCachedState();

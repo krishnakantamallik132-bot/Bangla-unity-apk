@@ -1,0 +1,3394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>BANGLA UNITY — Organised by HNX MXCRO</title>
+  <!-- Load Tailwind CSS for responsive layout & typography utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Core Dark Esports Palette & Zero-Flash Base */
+    :root {
+      --bg-outer: #07090e;
+      --bg-app: #0b0e14;
+      --bg-card: #121723;
+      --bg-elev: #181f30;
+      --bg-input: #0d111b;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-gold: rgba(245, 158, 11, 0.45);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --crimson: #e11d48;
+      --green: #10b981;
+      --green-light: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 520px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg-app);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 84px;
+    }
+
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      background: rgba(11, 14, 20, 0.97);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(225, 29, 72, 0.22));
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--green-light);
+      white-space: nowrap;
+    }
+
+    .sync-pill.syncing {
+      border-color: rgba(245, 158, 11, 0.4);
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--gold-light);
+    }
+
+    .card-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-gold {
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.12), rgba(18, 23, 35, 0.98));
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .field-textarea {
+      min-height: 74px;
+      resize: vertical;
+    }
+
+    .pw-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .pw-group .field-input {
+      padding-right: 42px;
+    }
+
+    .pw-eye-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn-action {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn-action:active {
+      transform: scale(0.985);
+    }
+
+    .btn-action:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      border-color: rgba(251, 191, 36, 0.5);
+      color: #090c12;
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #04110b;
+    }
+
+    .btn-crimson {
+      background: rgba(225, 29, 72, 0.16);
+      border-color: rgba(225, 29, 72, 0.45);
+      color: #fda4af;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .tag-gold {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .tag-green {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--green-light);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .tag-red {
+      background: rgba(225, 29, 72, 0.18);
+      color: #fda4af;
+      border: 1px solid rgba(225, 29, 72, 0.42);
+    }
+
+    .countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(225, 29, 72, 0.16);
+      border: 1px solid rgba(244, 63, 94, 0.48);
+      color: #fecdd3;
+      font-size: 11px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .warning-card {
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(251, 191, 36, 0.58);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: #fef3c7;
+      line-height: 1.45;
+    }
+
+    .banner-box {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #270917, #101626);
+      margin-bottom: 8px;
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .banner-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.32s ease;
+    }
+
+    .banner-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .banner-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    .banner-shade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(7, 9, 14, 0.92) 10%, rgba(7, 9, 14, 0.3) 65%, rgba(7, 9, 14, 0.12));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 14px;
+    }
+
+    .banner-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(7, 9, 14, 0.68);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 4;
+    }
+
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      height: 68px;
+      background: rgba(10, 13, 20, 0.98);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: center;
+      z-index: 40;
+      padding: 0 4px;
+    }
+
+    .dock-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      height: 54px;
+      border-radius: 12px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 0;
+      padding: 2px;
+    }
+
+    .dock-item.active {
+      color: var(--gold-light);
+      background: rgba(245, 158, 11, 0.15);
+      font-weight: 800;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 10, 0.85);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 470px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      width: calc(100% - 28px);
+      max-width: 480px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      text-align: center;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-ok { background: #064e3b; border: 1px solid #34d399; color: #ecfdf5; }
+    .toast-warn { background: #451a03; border: 1px solid #fbbf24; color: #fef3c7; }
+    .toast-err { background: #4c0519; border: 1px solid #fb7185; color: #ffe4e6; }
+  </style>
+</head>
+<body style="background-color:#07090e;color:#f8fafc;">
+  <!-- Synchronous First-Paint Visible Shell (Never black/white/blank) -->
+  <div id="app" class="app-frame">
+    <header class="sticky-header">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="logo-badge">
+          <svg width="28" height="32" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2L25 6.2V15.4C25 22.8 20.3 28.1 14 30.2C7.7 28.1 3 22.8 3 15.4V6.2L14 2Z" fill="#180912" stroke="#f59e0b" stroke-width="1.8"/>
+            <path d="M14 5.5L21.5 8.5V15.1C21.5 20.5 18.2 24.4 14 26.1C9.8 24.4 6.5 20.5 6.5 15.1V8.5L14 5.5Z" fill="#e11d48" fill-opacity="0.22" stroke="#fb7185" stroke-width="1.1"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-black tracking-wide truncate">BANGLA UNITY</div>
+          <div class="text-[10px] font-bold text-amber-400 uppercase tracking-wider truncate">Organised by HNX MXCRO</div>
+        </div>
+      </div>
+      <span class="sync-pill syncing"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> LOCAL + SYNCING</span>
+    </header>
+    <div class="p-3.5">
+      <div class="card-gold text-center">
+        <div class="text-xl font-black text-amber-400">BANGLA UNITY</div>
+        <div class="text-xs text-slate-300 mt-1">Organised by HNX MXCRO</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Modal Root -->
+  <div id="modal-root" class="modal-overlay" role="dialog" aria-modal="true">
+    <div id="modal-card" class="modal-card"></div>
+  </div>
+
+  <!-- Toast Message Box (Never alert()) -->
+  <div id="toast-root" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ======================================================================
+         1. SAFE STORAGE, ERROR RECOVERY & CLIPBOARD UTILITIES
+      ====================================================================== */
+      var memStore = {};
+
+      function safeRead(key) {
+        try {
+          if (window.localStorage) return window.localStorage.getItem(key);
+        } catch (_) {}
+        try {
+          if (window.sessionStorage) return window.sessionStorage.getItem(key);
+        } catch (_) {}
+        return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+      }
+
+      function safeWrite(key, val) {
+        var str = String(val);
+        try {
+          if (window.localStorage) window.localStorage.setItem(key, str);
+        } catch (_) {}
+        try {
+          if (window.sessionStorage) window.sessionStorage.setItem(key, str);
+        } catch (_) {}
+        memStore[key] = str;
+      }
+
+      function safeDelete(key) {
+        try {
+          if (window.localStorage) window.localStorage.removeItem(key);
+        } catch (_) {}
+        try {
+          if (window.sessionStorage) window.sessionStorage.removeItem(key);
+        } catch (_) {}
+        delete memStore[key];
+      }
+
+      function esc(v) {
+        return String(v === undefined || v === null ? "" : v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function notifyToast(msg, kind) {
+        try {
+          var box = document.getElementById("toast-root");
+          if (!box) return;
+          box.className = "toast-banner " + (kind === "error" ? "toast-err" : kind === "warn" ? "toast-warn" : "toast-ok") + " show";
+          box.textContent = String(msg || "");
+          clearTimeout(notifyToast._t);
+          notifyToast._t = setTimeout(function () {
+            try { box.classList.remove("show"); } catch (_) {}
+          }, 3400);
+        } catch (_) {}
+      }
+
+      function copyTextSafe(text, label) {
+        var clean = String(text || "").trim();
+        if (!clean) {
+          notifyToast("Nothing available to copy yet.", "warn");
+          return;
+        }
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = clean;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, clean.length);
+          var copied = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (copied) {
+            notifyToast((label || "Copied") + ": " + clean, "ok");
+            return;
+          }
+        } catch (_) {}
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(clean).then(function () {
+              notifyToast((label || "Copied") + ": " + clean, "ok");
+            }).catch(function () {
+              notifyToast((label || "Value") + ": " + clean, "warn");
+            });
+            return;
+          }
+        } catch (_) {}
+        notifyToast((label || "Value") + ": " + clean, "warn");
+      }
+
+      /* ======================================================================
+         2. CONSTANTS, FIREBASE CONFIG & 12-RANK POINT SYSTEM
+      ====================================================================== */
+      var STORAGE_KEY = "bangla_unity_state_v1";
+      var SESSION_KEY = "bangla_unity_session_v1";
+      var RTDB_ROOT = "bangla_unity_cloud";
+
+      var FIREBASE_CONFIG = {
+        databaseURL: "https://bangla-unity-esports-2ea91-default-rtdb.asia-southeast1.firebasedatabase.app/",
+        projectId: "bangla-unity-esports"
+      };
+
+      var DEFAULT_ADMIN_EMAIL = "krishnakantamallik132@gmail.com";
+      var DEFAULT_ADMIN_PASS = "ADMIn@Krishna";
+      var DEFAULT_ORGANIZER_UID = "3775416179";
+      var DEFAULT_IG_URL = "https://www.instagram.com/hnxmxcro";
+      var DEFAULT_LOGO_SENTINEL = "CREST_DEFAULT";
+      var DEFAULT_PAYMENT_WARNING =
+        '⚠️ Warning: Payment korar somoy oboshoy dekhe niben je payee name "Krishna Kanta Mallik" dekhache naki, tobei payment korben.';
+
+      /* Official 12-Rank Placement Points: 1st=12, 2nd=9, 3rd=8, 4th=7, 5th=6, 6th=5, 7th=4, 8th=3, 9th=2, 10th=1, 11th=0, 12th=0; 1 Kill = 1 Point */
+      var RANK_PLACEMENT_POINTS = {
+        1: 12,
+        2: 9,
+        3: 8,
+        4: 7,
+        5: 6,
+        6: 5,
+        7: 4,
+        8: 3,
+        9: 2,
+        10: 1,
+        11: 0,
+        12: 0
+      };
+
+      function getPlacementPts(rankNumber) {
+        var r = Math.max(1, parseInt(rankNumber, 10) || 1);
+        return Object.prototype.hasOwnProperty.call(RANK_PLACEMENT_POINTS, r) ? RANK_PLACEMENT_POINTS[r] : 0;
+      }
+
+      function ordinalRank(n) {
+        var num = Math.max(1, parseInt(n, 10) || 1);
+        var mod100 = num % 100;
+        if (mod100 >= 11 && mod100 <= 13) return num + "th";
+        var mod10 = num % 10;
+        if (mod10 === 1) return num + "st";
+        if (mod10 === 2) return num + "nd";
+        if (mod10 === 3) return num + "rd";
+        return num + "th";
+      }
+
+      function getCrestSvg() {
+        return '<svg width="28" height="32" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<path d="M14 2L25 6.2V15.4C25 22.8 20.3 28.1 14 30.2C7.7 28.1 3 22.8 3 15.4V6.2L14 2Z" fill="#180912" stroke="#f59e0b" stroke-width="1.8"/>' +
+          '<path d="M14 5.5L21.5 8.5V15.1C21.5 20.5 18.2 24.4 14 26.1C9.8 24.4 6.5 20.5 6.5 15.1V8.5L14 5.5Z" fill="#e11d48" fill-opacity="0.22" stroke="#fb7185" stroke-width="1.1"/>' +
+          '<path d="M9.5 19.5V11.5L14 9.5L18.5 11.5V19.5L14 22.5L9.5 19.5Z" fill="#0c101a" stroke="#fbbf24" stroke-width="1.3"/>' +
+          '<circle cx="12" cy="14" r="1.2" fill="#fbbf24"/>' +
+          '<circle cx="16" cy="14" r="1.2" fill="#fbbf24"/>' +
+          '<path d="M11.5 17.5H16.5" stroke="#f8fafc" stroke-width="1.3" stroke-linecap="round"/>' +
+          '</svg>';
+      }
+
+      window.__buDefaultCrest = getCrestSvg();
+
+      function renderLogoHtml(logoUrl) {
+        try {
+          var clean = String(logoUrl || "").trim();
+          if (clean && clean !== DEFAULT_LOGO_SENTINEL) {
+            return '<img src="' + esc(clean) + '" alt="BANGLA UNITY" onerror="this.outerHTML = window.__buDefaultCrest || \'\'" />';
+          }
+        } catch (_) {}
+        return window.__buDefaultCrest || getCrestSvg();
+      }
+
+      function renderEyeSvg(visible) {
+        if (visible) {
+          return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+            '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>' +
+            '<path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>' +
+            '<line x1="1" y1="1" x2="23" y2="23"/></svg>';
+        }
+        return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+          '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>' +
+          '<circle cx="12" cy="12" r="3"/></svg>';
+      }
+
+      /* ======================================================================
+         3. DEFAULT STATE & DEFENSIVE NORMALIZER
+      ====================================================================== */
+      function buildDefaultState() {
+        var now = Date.now();
+        return {
+          updatedAt: now,
+          config: {
+            appName: "BANGLA UNITY",
+            subtitle: "Organised by HNX MXCRO",
+            logoUrl: DEFAULT_LOGO_SENTINEL,
+            upiId: "krishnakantamallik@fam",
+            paymentWarningText: DEFAULT_PAYMENT_WARNING,
+            minWithdrawAmount: 50,
+            bannerPreset: "standard",
+            bannerHeightPx: 172,
+            qrImageUrl: "https://placehold.co/240x240/ffffff/090c12?text=BANGLA+UNITY+UPI+QR",
+            igUrl: DEFAULT_IG_URL,
+            adminEmail: DEFAULT_ADMIN_EMAIL,
+            adminPassword: DEFAULT_ADMIN_PASS,
+            adminDetails: {
+              gameName: "HNX MXCRO",
+              gameUid: DEFAULT_ORGANIZER_UID,
+              realName: "KRISHNA KANTA MALLIK",
+              location: "WEST BENGAL, PURBA MEDINIPUR"
+            },
+            rulesText:
+              "1. Mobile Only: PC Emulators strictly prohibited in standard scrims.\n" +
+              "2. Fair Play: Hacks, panels, GFX scripts, or teaming cause immediate UID ban.\n" +
+              "3. Squad Roster: Captain + 3 Teammates (8–14 digit UIDs) required for slot booking.\n" +
+              "4. Room Timing: Custom Room ID & Password unlock 10–15 minutes before match start.\n" +
+              "5. Point System: 1 Kill = 1 Point | Placement: 1st=12, 2nd=9, 3rd=8, 4th=7, 5th=6, 6th=5, 7th=4, 8th=3, 9th=2, 10th=1, 11th=0, 12th=0.\n" +
+              "6. Payout Rule: Minimum withdrawal is ₹50 (adjustable by Admin). Paid slots require valid 12-digit UTR & Admin confirmation."
+          },
+          announcements: [
+            {
+              id: "ann-init-1",
+              tag: "NOTICE",
+              title: "Welcome to BANGLA UNITY",
+              message: "Save your 4-player squad in Profile and check Matches for Slot # & Room ID/Password.",
+              createdAt: now - 1800000
+            }
+          ],
+          banners: [
+            {
+              id: "ban-1",
+              badge: "EVENT",
+              title: "BANGLA UNITY OFFICIAL CHAMPIONSHIP",
+              subtitle: "Organised by HNX MXCRO • Verified 4-Player Squads",
+              imageUrl: "https://placehold.co/800x340/1b0916/f59e0b?text=BANGLA+UNITY+ESPORTS"
+            },
+            {
+              id: "ban-2",
+              badge: "I'M ON LIVE",
+              title: "BANGLA UNITY DAILY SCRIMS",
+              subtitle: "Instant Slot # Assignment • Room ID & Pass Copy Tools",
+              imageUrl: "https://placehold.co/800x340/0c182c/38bdf8?text=DAILY+CUSTOM+SCRIMS"
+            },
+            {
+              id: "ban-3",
+              badge: "PRIZE POOL",
+              title: "FAIR PLAY & FAST PAYOUTS",
+              subtitle: "Verified Receipt Download • Minimum Withdraw ₹50",
+              imageUrl: "https://placehold.co/800x340/09241a/34d399?text=SQUAD+PRIZE+ARENA"
+            }
+          ],
+          tournaments: [
+            {
+              id: "tour-1",
+              title: "BANGLA UNITY OPENING SCRIMS #01",
+              mode: "BR Ranked",
+              format: "SQUAD",
+              map: "Bermuda",
+              scheduleText: "Tonight • 09:00 PM",
+              startTimeMs: now + 16 * 3600 * 1000 + 54 * 60 * 1000,
+              isLive: false,
+              prizePool: 1000,
+              perKill: 15,
+              entryFee: 0,
+              totalSlots: 12,
+              roomId: "",
+              roomPass: "",
+              rules: "Mobile only. No hacking or teaming.",
+              bookedSquads: [],
+              pendingBookings: []
+            },
+            {
+              id: "tour-2",
+              title: "HNX MXCRO PRO SQUAD INVITATIONAL",
+              mode: "BR Ranked",
+              format: "SQUAD",
+              map: "Purrgatory",
+              scheduleText: "Tomorrow • 08:30 PM",
+              startTimeMs: now + 26 * 3600 * 1000,
+              isLive: false,
+              prizePool: 2500,
+              perKill: 25,
+              entryFee: 40,
+              totalSlots: 12,
+              roomId: "",
+              roomPass: "",
+              rules: "4-player squad required. Verify payee Krishna Kanta Mallik before payment.",
+              bookedSquads: [],
+              pendingBookings: []
+            }
+          ],
+          users: [
+            {
+              id: "user-admin-1",
+              name: "HNX MXCRO Admin",
+              email: DEFAULT_ADMIN_EMAIL,
+              password: DEFAULT_ADMIN_PASS,
+              ign: "HNX MXCRO",
+              uid: DEFAULT_ORGANIZER_UID,
+              role: "admin",
+              depositBal: 0,
+              winBal: 0,
+              team: { teamName: "HNX UNITY", members: [] }
+            }
+          ],
+          walletRequests: [],
+          paymentLogs: [],
+          leaderboards: [],
+          reports: []
+        };
+      }
+
+      function normalizeState(raw) {
+        var def = buildDefaultState();
+        if (!raw || typeof raw !== "object") return def;
+        var cfg = Object.assign({}, def.config, raw.config || {});
+        cfg.adminDetails = Object.assign({}, def.config.adminDetails, (raw.config && raw.config.adminDetails) || {});
+        if (!cfg.paymentWarningText) cfg.paymentWarningText = DEFAULT_PAYMENT_WARNING;
+        if (!cfg.minWithdrawAmount || Number(cfg.minWithdrawAmount) < 1) cfg.minWithdrawAmount = 50;
+        if (!cfg.bannerHeightPx || Number(cfg.bannerHeightPx) < 110) cfg.bannerHeightPx = 172;
+        if (!cfg.igUrl) cfg.igUrl = DEFAULT_IG_URL;
+
+        var users = Array.isArray(raw.users) && raw.users.length > 0 ? raw.users.filter(Boolean) : def.users.slice();
+        var adminEmailLower = String(cfg.adminEmail || DEFAULT_ADMIN_EMAIL).toLowerCase();
+        var hasAdmin = users.some(function (u) {
+          return u && String(u.email || "").toLowerCase() === adminEmailLower;
+        });
+        if (!hasAdmin) {
+          users.unshift({
+            id: "user-admin-1",
+            name: "HNX MXCRO Admin",
+            email: cfg.adminEmail || DEFAULT_ADMIN_EMAIL,
+            password: cfg.adminPassword || DEFAULT_ADMIN_PASS,
+            ign: cfg.adminDetails.gameName || "HNX MXCRO",
+            uid: cfg.adminDetails.gameUid || DEFAULT_ORGANIZER_UID,
+            role: "admin",
+            depositBal: 0,
+            winBal: 0,
+            team: { teamName: "HNX UNITY", members: [] }
+          });
+        }
+
+        var tournaments = (Array.isArray(raw.tournaments) ? raw.tournaments : def.tournaments)
+          .filter(Boolean)
+          .map(function (t, i) {
+            return {
+              id: String(t.id || ("tour-" + (i + 1))),
+              title: String(t.title || ("BANGLA UNITY SCRIMS #" + (i + 1))),
+              mode: String(t.mode || "BR Ranked"),
+              format: String(t.format || "SQUAD"),
+              map: String(t.map || "Bermuda"),
+              scheduleText: String(t.scheduleText || "Tonight • 09:00 PM"),
+              startTimeMs: Number(t.startTimeMs) || (Date.now() + 3600000),
+              isLive: Boolean(t.isLive),
+              prizePool: Number(t.prizePool) || 0,
+              perKill: Number(t.perKill) || 0,
+              entryFee: Number(t.entryFee) || 0,
+              totalSlots: Math.max(2, Number(t.totalSlots) || 12),
+              roomId: String(t.roomId || ""),
+              roomPass: String(t.roomPass || ""),
+              rules: String(t.rules || ""),
+              bookedSquads: Array.isArray(t.bookedSquads) ? t.bookedSquads.filter(Boolean) : [],
+              pendingBookings: Array.isArray(t.pendingBookings) ? t.pendingBookings.filter(Boolean) : []
+            };
+          });
+
+        var leaderboards = Array.isArray(raw.leaderboards)
+          ? raw.leaderboards.filter(Boolean).map(function (lb, i) {
+              return {
+                id: String(lb.id || ("lb-" + (i + 1))),
+                tournamentTitle: String(lb.tournamentTitle || ("BANGLA UNITY SCRIMS #" + (i + 1))),
+                prizePool: Number(lb.prizePool) || 0,
+                updatedAt: Number(lb.updatedAt) || Date.now(),
+                entries: Array.isArray(lb.entries)
+                  ? lb.entries.filter(Boolean).map(function (ent, idx) {
+                      var rNum = Math.max(1, parseInt(ent.rankNum, 10) || (idx + 1));
+                      var kCnt = Math.max(0, parseInt(ent.killsCount, 10) || 0);
+                      var pPts = ent.placePts !== undefined ? Number(ent.placePts) : getPlacementPts(rNum);
+                      var kPts = ent.killPts !== undefined ? Number(ent.killPts) : kCnt;
+                      return {
+                        rankNum: rNum,
+                        rank: String(ent.rank || ordinalRank(rNum)),
+                        teamName: String(ent.teamName || ""),
+                        playerName: String(ent.playerName || ""),
+                        killsCount: kCnt,
+                        placePts: pPts,
+                        killPts: kPts,
+                        totalPts: ent.totalPts !== undefined ? Number(ent.totalPts) : (pPts + kPts),
+                        prize: Number(ent.prize) || 0
+                      };
+                    })
+                  : []
+              };
+            })
+          : [];
+
+        return {
+          updatedAt: Number(raw.updatedAt) || Date.now(),
+          config: cfg,
+          announcements: Array.isArray(raw.announcements) && raw.announcements.length > 0 ? raw.announcements.filter(Boolean) : def.announcements,
+          banners: Array.isArray(raw.banners) && raw.banners.length > 0 ? raw.banners.filter(Boolean) : def.banners,
+          tournaments: tournaments,
+          users: users,
+          walletRequests: Array.isArray(raw.walletRequests) ? raw.walletRequests.filter(Boolean) : [],
+          paymentLogs: Array.isArray(raw.paymentLogs) ? raw.paymentLogs.filter(Boolean) : [],
+          leaderboards: leaderboards,
+          reports: Array.isArray(raw.reports) ? raw.reports.filter(Boolean) : []
+        };
+      }
+
+      function loadCachedState() {
+        try {
+          var rawStr = safeRead(STORAGE_KEY);
+          if (rawStr) return normalizeState(JSON.parse(rawStr));
+        } catch (_) {}
+        return buildDefaultState();
+      }
+
+      var state = loadCachedState();
+
+      function newLeaderboardDraftRows() {
+        return [
+          { rankNum: 1, teamName: "", playerName: "", killsCount: 0, placePts: 12, totalPts: 12, prize: 500 },
+          { rankNum: 2, teamName: "", playerName: "", killsCount: 0, placePts: 9, totalPts: 9, prize: 300 },
+          { rankNum: 3, teamName: "", playerName: "", killsCount: 0, placePts: 8, totalPts: 8, prize: 200 }
+        ];
+      }
+
+      var ui = {
+        activeTab: "home",
+        authTab: "login",
+        modeFilter: "All",
+        bannerIndex: 0,
+        profileSub: "squad",
+        adminTab: "slots",
+        editingTourId: "",
+        showPw: {},
+        rtdbLive: false,
+        walletUpiLaunched: false,
+        bookUpiLaunched: false,
+        upiDraftAmount: 50,
+        upiDraftPayer: "",
+        draftWalletProof: "",
+        draftBookProof: "",
+        draftBannerImg: "",
+        draftQrImg: "",
+        draftLogoImg: "",
+        editingLbId: "",
+        draftLbTitle: "",
+        draftLbPrizePool: 1000,
+        draftLbRows: newLeaderboardDraftRows()
+      };
+
+      /* ======================================================================
+         4. REAL-TIME FIREBASE RTDB SYNC & RECONNECT HEARTBEAT
+      ====================================================================== */
+      var cloudRef = null;
+      var connectedRef = null;
+      var applyingCloudUpdate = false;
+
+      function updateSyncBadge() {
+        try {
+          var badge = document.getElementById("rtdb-sync-pill");
+          if (!badge) return;
+          if (ui.rtdbLive) {
+            badge.className = "sync-pill";
+            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-green-400"></span> LIVE SYNC';
+          } else {
+            badge.className = "sync-pill syncing";
+            badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span> LOCAL + SYNCING';
+          }
+        } catch (_) {}
+      }
+
+      function persistState(pushToCloud) {
+        try {
+          state.updatedAt = Date.now();
+          safeWrite(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+        if (pushToCloud !== false && cloudRef && !applyingCloudUpdate) {
+          try {
+            cloudRef.set(JSON.parse(JSON.stringify(state)));
+          } catch (_) {}
+        }
+      }
+
+      function attachCloudListeners() {
+        try {
+          if (!window.firebase || typeof window.firebase.initializeApp !== "function") return;
+          if (!window.firebase.apps || window.firebase.apps.length === 0) {
+            window.firebase.initializeApp(FIREBASE_CONFIG);
+          }
+          var db = window.firebase.database();
+
+          if (!connectedRef) {
+            connectedRef = db.ref(".info/connected");
+            connectedRef.on("value", function (snap) {
+              ui.rtdbLive = Boolean(snap && snap.val && snap.val() === true);
+              updateSyncBadge();
+            }, function () {
+              ui.rtdbLive = false;
+              updateSyncBadge();
+            });
+          }
+
+          if (!cloudRef) {
+            cloudRef = db.ref(RTDB_ROOT);
+            cloudRef.on("value", function (snap) {
+              try {
+                var remote = snap && snap.val ? snap.val() : null;
+                if (!remote || typeof remote !== "object") {
+                  persistState(true);
+                  return;
+                }
+                var remoteTs = Number(remote.updatedAt || 0);
+                var localTs = Number(state.updatedAt || 0);
+                if (remoteTs > localTs) {
+                  applyingCloudUpdate = true;
+                  state = normalizeState(remote);
+                  safeWrite(STORAGE_KEY, JSON.stringify(state));
+                  applyingCloudUpdate = false;
+                  renderApp();
+                } else if (localTs > remoteTs && !applyingCloudUpdate) {
+                  cloudRef.set(JSON.parse(JSON.stringify(state)));
+                }
+              } catch (_) {
+                applyingCloudUpdate = false;
+              }
+            }, function () {
+              ui.rtdbLive = false;
+              updateSyncBadge();
+            });
+          }
+        } catch (_) {
+          ui.rtdbLive = false;
+          updateSyncBadge();
+        }
+      }
+
+      function pullLatestCloudOnce() {
+        try {
+          if (!cloudRef) {
+            attachCloudListeners();
+            return;
+          }
+          cloudRef.once("value", function (snap) {
+            try {
+              var remote = snap && snap.val ? snap.val() : null;
+              if (remote && typeof remote === "object") {
+                var remoteTs = Number(remote.updatedAt || 0);
+                if (remoteTs > Number(state.updatedAt || 0)) {
+                  applyingCloudUpdate = true;
+                  state = normalizeState(remote);
+                  safeWrite(STORAGE_KEY, JSON.stringify(state));
+                  applyingCloudUpdate = false;
+                  renderApp();
+                }
+              }
+            } catch (_) {
+              applyingCloudUpdate = false;
+            }
+          });
+        } catch (_) {}
+      }
+
+      /* ======================================================================
+         5. SESSION HELPERS & DOMAIN LOGIC
+      ====================================================================== */
+      function getActiveUser() {
+        try {
+          var sid = safeRead(SESSION_KEY);
+          if (!sid) return null;
+          var byId = state.users.find(function (u) { return u && u.id === sid; });
+          if (byId) return byId;
+          var sEmail = safeRead(SESSION_KEY + "_email");
+          if (sEmail) {
+            var byEmail = state.users.find(function (u) {
+              return u && String(u.email || "").toLowerCase() === String(sEmail).toLowerCase();
+            });
+            if (byEmail) {
+              safeWrite(SESSION_KEY, byEmail.id);
+              return byEmail;
+            }
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function saveSessionUser(u) {
+        if (!u) return;
+        safeWrite(SESSION_KEY, u.id);
+        safeWrite(SESSION_KEY + "_email", u.email || "");
+      }
+
+      function clearSessionUser() {
+        safeDelete(SESSION_KEY);
+        safeDelete(SESSION_KEY + "_email");
+      }
+
+      function validUid(uid) {
+        return /^\d{8,14}$/.test(String(uid || "").trim());
+      }
+
+      function validUtr(utr) {
+        return /^\d{12}$/.test(String(utr || "").trim());
+      }
+
+      function duplicateUtr(utr) {
+        var clean = String(utr || "").trim();
+        if (!clean) return false;
+        if (state.paymentLogs.some(function (p) { return p && String(p.utr || "").trim() === clean && p.status !== "rejected"; })) {
+          return true;
+        }
+        return state.tournaments.some(function (t) {
+          return (t.bookedSquads || []).some(function (b) { return b && String(b.utr || "").trim() === clean; }) ||
+                 (t.pendingBookings || []).some(function (p) { return p && String(p.utr || "").trim() === clean; });
+        });
+      }
+
+      function formatTimer(targetMs) {
+        var diff = Number(targetMs || 0) - Date.now();
+        if (diff <= 0) return "LIVE NOW";
+        var sec = Math.floor(diff / 1000);
+        var h = Math.floor(sec / 3600);
+        var m = Math.floor((sec % 3600) / 60);
+        var s = sec % 60;
+        var p = function (n) { return (n < 10 ? "0" : "") + n; };
+        return p(h) + "h " + p(m) + "m " + p(s) + "s";
+      }
+
+      function isRoomUnlocked(t) {
+        if (!t) return false;
+        var hasCreds = Boolean(String(t.roomId || "").trim() && String(t.roomPass || "").trim());
+        if (!hasCreds) return false;
+        if (t.isLive) return true;
+        var diff = Number(t.startTimeMs || 0) - Date.now();
+        if (diff <= 15 * 60 * 1000) return true;
+        return hasCreds;
+      }
+
+      function niceDate(ms) {
+        try {
+          return new Date(Number(ms || Date.now())).toLocaleString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+        } catch (_) {
+          return "Just now";
+        }
+      }
+
+      function getPaymentWarning() {
+        return String((state.config && state.config.paymentWarningText) || DEFAULT_PAYMENT_WARNING).trim();
+      }
+
+      function makeUpiUrl(amount, note, scheme) {
+        var pa = String((state.config && state.config.upiId) || "krishnakantamallik@fam").trim();
+        var pn = encodeURIComponent("Krishna Kanta Mallik");
+        var tn = encodeURIComponent(String(note || "BANGLA UNITY Entry").trim());
+        var amt = Number(amount);
+        var am = !isNaN(amt) && amt > 0 ? "&am=" + amt.toFixed(2) + "&cu=INR" : "&cu=INR";
+        var qs = "pa=" + encodeURIComponent(pa) + "&pn=" + pn + "&tn=" + tn + am;
+        if (scheme === "intent") {
+          return "intent://pay?" + qs + "#Intent;scheme=upi;action=android.intent.action.VIEW;end";
+        }
+        return "upi://pay?" + qs;
+      }
+
+      function openMobileUpiChooser(upiUrl, intentUrl) {
+        try {
+          var isAndroid = /Android/i.test((window.navigator && window.navigator.userAgent) || "");
+          var primary = isAndroid && intentUrl ? intentUrl : upiUrl;
+          var link = document.createElement("a");
+          link.href = primary;
+          link.target = "_top";
+          link.rel = "noopener noreferrer";
+          link.style.display = "none";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          if (isAndroid && upiUrl && primary !== upiUrl) {
+            setTimeout(function () {
+              try {
+                if (document.visibilityState === "visible") {
+                  window.location.href = upiUrl;
+                }
+              } catch (_) {}
+            }, 350);
+          }
+        } catch (_) {
+          try { window.location.href = upiUrl; } catch (__) {}
+        }
+      }
+
+      function exportVerifiedReceiptPng(rec) {
+        try {
+          if (!rec || rec.status !== "verified") {
+            notifyToast("Receipt unlocks once Admin confirms your payment.", "warn");
+            return;
+          }
+          var canvas = document.createElement("canvas");
+          canvas.width = 760;
+          canvas.height = 920;
+          var ctx = canvas.getContext("2d");
+          if (!ctx) {
+            notifyToast("Verified Receipt ID: " + rec.receiptId, "ok");
+            return;
+          }
+
+          ctx.fillStyle = "#0b0e14";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 4;
+          ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+          ctx.fillStyle = "#f59e0b";
+          ctx.font = "900 34px sans-serif";
+          ctx.fillText(String(state.config.appName || "BANGLA UNITY"), 54, 92);
+
+          ctx.fillStyle = "#94a3b8";
+          ctx.font = "700 18px sans-serif";
+          ctx.fillText(String(state.config.subtitle || "Organised by HNX MXCRO"), 54, 124);
+
+          ctx.fillStyle = "#064e3b";
+          ctx.fillRect(54, 152, 270, 42);
+          ctx.fillStyle = "#4ade80";
+          ctx.font = "900 18px sans-serif";
+          ctx.fillText("✓ VERIFIED RECEIPT COPY", 70, 179);
+
+          var items = [
+            ["Receipt ID", String(rec.receiptId || "BU-REC")],
+            ["Tournament", String(rec.tournamentTitle || "Wallet Top-up")],
+            ["Team Name", String(rec.teamName || "Verified Squad")],
+            ["Assigned Slot No", rec.slotNo ? ("Slot #" + rec.slotNo) : "Wallet Balance"],
+            ["Captain / Payer", String(rec.captainName || "Player")],
+            ["Amount Paid", "₹" + Number(rec.amount || 0)],
+            ["12-Digit UTR", String(rec.utr || "VERIFIED")],
+            ["Verified At", niceDate(rec.verifiedAt || rec.createdAt)]
+          ];
+
+          var y = 245;
+          for (var i = 0; i < items.length; i++) {
+            ctx.fillStyle = "#121723";
+            ctx.fillRect(54, y - 30, canvas.width - 108, 62);
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "700 17px sans-serif";
+            ctx.fillText(items[i][0], 74, y + 6);
+            ctx.fillStyle = i === 5 ? "#4ade80" : "#f8fafc";
+            ctx.font = "900 19px sans-serif";
+            ctx.textAlign = "right";
+            ctx.fillText(items[i][1], canvas.width - 74, y + 6);
+            ctx.textAlign = "left";
+            y += 74;
+          }
+
+          ctx.fillStyle = "#fbbf24";
+          ctx.font = "700 16px sans-serif";
+          ctx.fillText("Support: Instagram @hnxmxcro • Payee: Krishna Kanta Mallik", 54, 862);
+
+          var a = document.createElement("a");
+          a.download = "BANGLA_UNITY_Receipt_" + String(rec.receiptId || Date.now()) + ".png";
+          a.href = canvas.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          notifyToast("Verified Receipt PNG downloaded!");
+        } catch (_) {
+          notifyToast("Could not download receipt on this browser.", "warn");
+        }
+      }
+
+      function showModal(html) {
+        try {
+          var root = document.getElementById("modal-root");
+          var card = document.getElementById("modal-card");
+          if (!root || !card) return;
+          card.innerHTML = html;
+          root.classList.add("open");
+        } catch (_) {}
+      }
+
+      function hideModal() {
+        try {
+          var root = document.getElementById("modal-root");
+          if (root) root.classList.remove("open");
+        } catch (_) {}
+      }
+
+      /* ======================================================================
+         6. SHARED UI RENDERERS
+      ====================================================================== */
+      function renderHeader(user) {
+        var nCount = Array.isArray(state.announcements) ? state.announcements.length : 0;
+        var totalWallet = user ? (Number(user.depositBal || 0) + Number(user.winBal || 0)) : 0;
+
+        return '<header class="sticky-header">' +
+          '<div class="flex items-center gap-2.5 min-w-0 cursor-pointer" data-action="nav" data-tab="home">' +
+            '<div class="logo-badge">' + renderLogoHtml(state.config.logoUrl) + '</div>' +
+            '<div class="min-w-0">' +
+              '<div class="text-sm font-black tracking-wide truncate">' + esc(state.config.appName) + '</div>' +
+              '<div class="text-[10px] font-bold text-amber-400 uppercase tracking-wider truncate">' + esc(state.config.subtitle) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex items-center gap-1.5 flex-shrink-0">' +
+            '<span id="rtdb-sync-pill" class="sync-pill' + (ui.rtdbLive ? '' : ' syncing') + '">' +
+              '<span class="w-1.5 h-1.5 rounded-full ' + (ui.rtdbLive ? 'bg-green-400' : 'bg-amber-400') + '"></span>' +
+              (ui.rtdbLive ? 'LIVE SYNC' : 'LOCAL + SYNCING') +
+            '</span>' +
+            (user ? (
+              '<button type="button" class="relative w-9 h-9 rounded-xl border border-slate-700/60 bg-[#121723] text-sm flex items-center justify-center" data-action="open-notices" aria-label="Notifications">' +
+                '🔔' + (nCount > 0 ? '<span class="absolute -top-1 -right-1 min-w-[16px] h-4 rounded-full bg-rose-600 text-white text-[9.5px] font-black flex items-center justify-center px-1">' + nCount + '</span>' : '') +
+              '</button>' +
+              '<button type="button" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/45 text-amber-300 text-xs font-black" data-action="nav" data-tab="wallet">₹' + totalWallet + '</button>'
+            ) : '') +
+          '</div>' +
+        '</header>';
+      }
+
+      function renderBannerSlider() {
+        var list = Array.isArray(state.banners) && state.banners.length > 0 ? state.banners : buildDefaultState().banners;
+        if (ui.bannerIndex >= list.length) ui.bannerIndex = 0;
+        if (ui.bannerIndex < 0) ui.bannerIndex = list.length - 1;
+        var hPx = Math.max(110, Math.min(340, Number(state.config.bannerHeightPx || 172)));
+
+        var slides = list.map(function (b, idx) {
+          return '<div class="banner-slide" style="height:' + hPx + 'px;">' +
+            '<img src="' + esc(b.imageUrl) + '" alt="' + esc(b.title) + '" onerror="this.style.display=\'none\'" />' +
+            '<div class="banner-shade">' +
+              '<div class="flex justify-between items-center">' +
+                '<span class="tag-pill tag-red">● ' + esc(b.badge || "EVENT") + '</span>' +
+                '<span class="tag-pill" style="background:rgba(7,9,14,0.75);color:#e2e8f0;">' + (idx + 1) + ' / ' + list.length + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<div class="text-base font-black text-white leading-tight">' + esc(b.title) + '</div>' +
+                '<div class="text-xs text-slate-200 mt-0.5">' + esc(b.subtitle) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        var dots = list.map(function (_, idx) {
+          return '<button type="button" class="h-1.5 rounded-full transition-all ' + (idx === ui.bannerIndex ? 'w-5 bg-amber-500' : 'w-1.5 bg-slate-600') + '" data-action="banner-dot" data-bidx="' + idx + '" aria-label="Slide ' + (idx + 1) + '"></button>';
+        }).join("");
+
+        return '<div id="banner-carousel" class="banner-box" style="height:' + hPx + 'px;">' +
+            '<div id="banner-track" class="banner-track" style="transform:translateX(-' + (ui.bannerIndex * 100) + '%);">' + slides + '</div>' +
+            (list.length > 1
+              ? '<button type="button" class="banner-arrow left-2" data-action="banner-prev" aria-label="Previous">‹</button><button type="button" class="banner-arrow right-2" data-action="banner-next" aria-label="Next">›</button>'
+              : ''
+            ) +
+          '</div>' +
+          '<div class="flex justify-center gap-1.5 mb-3">' + dots + '</div>';
+      }
+
+      function renderAdminDetailsCard() {
+        var ad = (state.config && state.config.adminDetails) || {};
+        return '<div class="card-gold">' +
+          '<div class="flex justify-between items-center mb-2">' +
+            '<span class="tag-pill tag-gold">OFFICIAL ORGANISER & ADMIN DETAILS</span>' +
+            '<a href="' + esc(state.config.igUrl || DEFAULT_IG_URL) + '" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-amber-400 no-underline">@hnxmxcro ↗</a>' +
+          '</div>' +
+          '<div class="grid grid-cols-2 gap-2 text-xs">' +
+            '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2">' +
+              '<div class="text-[9.5px] text-slate-400 font-bold">ADMIN GAME NAME</div>' +
+              '<div class="font-black text-white mt-0.5">' + esc(ad.gameName || "HNX MXCRO") + '</div>' +
+            '</div>' +
+            '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2">' +
+              '<div class="text-[9.5px] text-slate-400 font-bold">GAME UID</div>' +
+              '<div class="font-black text-amber-400 mt-0.5">' + esc(ad.gameUid || DEFAULT_ORGANIZER_UID) + '</div>' +
+            '</div>' +
+            '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2">' +
+              '<div class="text-[9.5px] text-slate-400 font-bold">REAL NAME</div>' +
+              '<div class="font-black text-white mt-0.5">' + esc(ad.realName || "KRISHNA KANTA MALLIK") + '</div>' +
+            '</div>' +
+            '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2">' +
+              '<div class="text-[9.5px] text-slate-400 font-bold">LOCATION</div>' +
+              '<div class="font-black text-slate-200 mt-0.5">' + esc(ad.location || "WEST BENGAL, PURBA MEDINIPUR") + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderLeaderboardSection() {
+        var boards = Array.isArray(state.leaderboards)
+          ? state.leaderboards.filter(function (b) { return b && Array.isArray(b.entries) && b.entries.length > 0; })
+          : [];
+        if (boards.length === 0) return "";
+
+        return '<div class="mb-3">' +
+          '<div class="flex justify-between items-center mb-2">' +
+            '<div class="text-base font-black">🏆 Tournament Point Table & Winners</div>' +
+            '<span class="tag-pill tag-gold">' + boards.length + ' RESULT' + (boards.length > 1 ? 'S' : '') + '</span>' +
+          '</div>' +
+          boards.map(function (lb) {
+            return '<div class="card-gold">' +
+              '<div class="flex justify-between items-start gap-2 mb-2">' +
+                '<div>' +
+                  '<span class="tag-pill tag-green">1 KILL = 1 PT • PLACE 12-9-8-7...</span>' +
+                  '<div class="text-sm font-black text-white mt-1">' + esc(lb.tournamentTitle) + '</div>' +
+                '</div>' +
+                '<div class="text-right flex-shrink-0">' +
+                  '<div class="text-[9.5px] font-bold text-slate-400">PRIZE POOL</div>' +
+                  '<div class="text-sm font-black text-amber-400">₹' + Number(lb.prizePool || 0) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex flex-col gap-1.5">' +
+                lb.entries.map(function (row, idx) {
+                  var rNum = Math.max(1, parseInt(row.rankNum, 10) || (idx + 1));
+                  var pillClass = rNum === 1 ? "tag-gold" : rNum === 2 ? "tag-green" : "tag-red";
+                  return '<div class="bg-[#0d111b] border border-slate-800 rounded-xl px-2.5 py-2 flex justify-between items-center gap-2">' +
+                    '<div class="flex items-center gap-2 min-w-0">' +
+                      '<span class="tag-pill ' + pillClass + '">' + esc(row.rank || ordinalRank(rNum)) + '</span>' +
+                      '<div class="min-w-0">' +
+                        '<div class="text-xs font-black text-white truncate">' + esc(row.teamName) + '</div>' +
+                        '<div class="text-[10.5px] text-slate-400">Cap: <strong class="text-slate-200">' + esc(row.playerName) + '</strong> • Place: <strong class="text-amber-400">' + Number(row.placePts || 0) + '</strong> + Kills: <strong class="text-sky-400">' + Number(row.killPts || 0) + '</strong></div>' +
+                      '</div>' +
+                    '</div>' +
+                    '<div class="text-right flex-shrink-0">' +
+                      '<div class="text-xs font-black text-amber-400">' + Number(row.totalPts || 0) + ' PTS</div>' +
+                      '<div class="text-[11px] font-extrabold text-green-400">₹' + Number(row.prize || 0) + '</div>' +
+                    '</div>' +
+                  '</div>';
+                }).join("") +
+              '</div>' +
+            '</div>';
+          }).join("") +
+        '</div>';
+      }
+
+      function renderScrimCard(t, user) {
+        var booked = Array.isArray(t.bookedSquads) ? t.bookedSquads : [];
+        var pending = Array.isArray(t.pendingBookings) ? t.pendingBookings : [];
+        var myBooked = user ? booked.find(function (b) { return b && b.userId === user.id; }) : null;
+        var myPending = user ? pending.find(function (p) { return p && p.userId === user.id; }) : null;
+        var left = Math.max(0, Number(t.totalSlots || 12) - booked.length);
+        var pct = Math.min(100, Math.round((booked.length / Math.max(1, Number(t.totalSlots || 12))) * 100));
+        var roomOpen = isRoomUnlocked(t);
+
+        return '<div class="card-box">' +
+          '<div class="flex justify-between items-center gap-2 mb-2">' +
+            '<span class="tag-pill ' + (Number(t.entryFee) > 0 ? 'tag-gold' : 'tag-green') + '">' + (Number(t.entryFee) > 0 ? ('PAID ₹' + t.entryFee) : 'FREE') + '</span>' +
+            '<span class="countdown-badge" data-timer-ms="' + Number(t.startTimeMs || 0) + '"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> ' + formatTimer(t.startTimeMs) + '</span>' +
+          '</div>' +
+          '<div class="text-[11px] font-bold text-slate-400">' + esc(t.mode) + ' • ' + esc(t.format) + ' • ' + esc(t.map) + '</div>' +
+          '<div class="text-base font-black text-white mt-0.5">' + esc(t.title) + '</div>' +
+          '<div class="text-xs text-slate-300 mt-0.5">' + esc(t.scheduleText) + '</div>' +
+
+          '<div class="grid grid-cols-3 gap-2 bg-[#0d111b] border border-slate-800 rounded-xl p-2.5 my-2.5 text-center">' +
+            '<div><div class="text-[9.5px] font-extrabold text-slate-400">PRIZE POOL</div><div class="text-sm font-black text-amber-400">' + (Number(t.prizePool) > 0 ? ('₹' + t.prizePool) : 'FREE') + '</div></div>' +
+            '<div><div class="text-[9.5px] font-extrabold text-slate-400">PER KILL</div><div class="text-sm font-black text-white">₹' + Number(t.perKill || 0) + '</div></div>' +
+            '<div><div class="text-[9.5px] font-extrabold text-slate-400">ENTRY FEE</div><div class="text-sm font-black text-green-400">' + (Number(t.entryFee) > 0 ? ('₹' + t.entryFee) : 'FREE') + '</div></div>' +
+          '</div>' +
+
+          '<div class="flex justify-between text-[11px] font-extrabold mb-1">' +
+            '<span class="text-slate-300">Slots: ' + booked.length + ' / ' + t.totalSlots + '</span>' +
+            '<span class="text-amber-400">' + left + ' left</span>' +
+          '</div>' +
+          '<div class="w-full h-1.5 rounded-full bg-slate-800 overflow-hidden mb-2.5">' +
+            '<div style="width:' + pct + '%;height:100%;background:linear-gradient(90deg,#f59e0b,#e11d48);"></div>' +
+          '</div>' +
+
+          (myBooked ? (
+            '<div class="bg-emerald-950/50 border border-emerald-500/40 rounded-xl px-2.5 py-2 text-xs text-emerald-200 mb-2.5">' +
+              '✅ <strong>Slot #' + myBooked.slotNo + ' Confirmed</strong> (' + esc(myBooked.teamName) + ') • ' +
+              (roomOpen ? 'Room ID & Password Unlocked!' : 'Room ID & Password unlock 10–15 mins before match start.') +
+            '</div>'
+          ) : myPending ? (
+            '<div class="bg-amber-950/50 border border-amber-500/45 rounded-xl px-2.5 py-2 text-xs text-amber-200 mb-2.5">' +
+              '⏳ <strong>Payment Pending Admin Confirmation</strong> (UTR: ' + esc(myPending.utr) + '). Slot # locks automatically once Admin confirms.' +
+            '</div>'
+          ) : '') +
+
+          '<div class="grid grid-cols-2 gap-2">' +
+            '<button type="button" class="btn-action" data-action="open-details" data-tid="' + esc(t.id) + '">Details</button>' +
+            (myBooked
+              ? '<button type="button" class="btn-action btn-green" data-action="open-details" data-tid="' + esc(t.id) + '">✓ Slot #' + myBooked.slotNo + ' (Room)</button>'
+              : myPending
+                ? '<button type="button" class="btn-action btn-gold" data-action="open-details" data-tid="' + esc(t.id) + '">⏳ Pending Approval</button>'
+                : left <= 0
+                  ? '<button type="button" class="btn-action" disabled>Slots Full</button>'
+                  : '<button type="button" class="btn-action btn-gold" data-action="open-book" data-tid="' + esc(t.id) + '">' + (Number(t.entryFee) > 0 ? ('Pay ₹' + t.entryFee + ' & Book') : 'Book Free Slot') + '</button>'
+            ) +
+          '</div>' +
+
+          (user && user.role === "admin" ? (
+            '<div class="grid grid-cols-2 gap-2 mt-2 pt-2 border-t border-slate-800">' +
+              '<button type="button" class="btn-action" style="min-height:36px;font-size:11px;" data-action="admin-edit-match" data-tid="' + esc(t.id) + '">✎ Edit Match / Room</button>' +
+              '<button type="button" class="btn-action btn-crimson" style="min-height:36px;font-size:11px;" data-action="admin-delete-match" data-tid="' + esc(t.id) + '">🗑 Delete Scrim</button>' +
+            '</div>'
+          ) : '') +
+        '</div>';
+      }
+
+      /* ======================================================================
+         7. AUTH SCREEN (NO ADMIN HINT + PASSWORD EYE TOGGLES)
+      ====================================================================== */
+      function renderAuthScreen() {
+        var showLoginPw = Boolean(ui.showPw["login-pw"]);
+        var showRegPw = Boolean(ui.showPw["reg-pw"]);
+        var showRegCpw = Boolean(ui.showPw["reg-cpw"]);
+
+        return renderHeader(null) +
+          '<div class="p-3.5">' +
+            '<div class="card-gold text-center py-4">' +
+              '<div class="text-xl font-black text-amber-400 tracking-wide">' + esc(state.config.appName) + '</div>' +
+              '<div class="text-xs text-slate-200 mt-0.5">' + esc(state.config.subtitle) + '</div>' +
+              '<div class="mt-2.5 flex justify-center gap-2 flex-wrap">' +
+                '<a href="' + esc(state.config.igUrl || DEFAULT_IG_URL) + '" target="_blank" rel="noopener noreferrer" class="tag-pill tag-gold no-underline py-1 px-2.5">📸 INSTAGRAM @HNXMXCRO</a>' +
+                '<span class="tag-pill tag-green py-1 px-2.5">8–14 DIGIT UID VERIFIED</span>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="grid grid-cols-2 gap-2 mb-3">' +
+              '<button type="button" class="btn-action ' + (ui.authTab === "login" ? "btn-gold" : "") + '" data-action="auth-tab" data-tab="login">Player Sign In</button>' +
+              '<button type="button" class="btn-action ' + (ui.authTab === "register" ? "btn-gold" : "") + '" data-action="auth-tab" data-tab="register">Create Account</button>' +
+            '</div>' +
+
+            (ui.authTab === "login" ? (
+              '<form id="login-form" class="card-box">' +
+                '<div class="text-base font-black mb-3">Player Sign In</div>' +
+                '<div class="mb-2.5">' +
+                  '<label class="field-label">Email Address *</label>' +
+                  '<input type="email" name="email" class="field-input" placeholder="you@example.com" required />' +
+                '</div>' +
+                '<div class="mb-3.5">' +
+                  '<label class="field-label">Password *</label>' +
+                  '<div class="pw-group">' +
+                    '<input type="' + (showLoginPw ? "text" : "password") + '" id="login-pw" name="password" class="field-input" placeholder="Enter your password" required />' +
+                    '<button type="button" class="pw-eye-btn" data-action="toggle-pw" data-target="login-pw" aria-label="Toggle Password">' + renderEyeSvg(showLoginPw) + '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<button type="submit" class="btn-action btn-gold">Sign In to Arena</button>' +
+              '</form>'
+            ) : (
+              '<form id="register-form" class="card-box">' +
+                '<div class="text-base font-black mb-3">Create Player Account</div>' +
+                '<div class="mb-2.5">' +
+                  '<label class="field-label">Full Real Name *</label>' +
+                  '<input type="text" name="name" class="field-input" placeholder="e.g. Subhajit Das" required />' +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-2 mb-2.5">' +
+                  '<div>' +
+                    '<label class="field-label">Free Fire IGN *</label>' +
+                    '<input type="text" name="ign" class="field-input" placeholder="In-Game Name" required />' +
+                  '</div>' +
+                  '<div>' +
+                    '<label class="field-label">Free Fire UID (8–14) *</label>' +
+                    '<input type="text" name="uid" inputmode="numeric" pattern="[0-9]{8,14}" maxlength="14" class="field-input" placeholder="8–14 digits" required />' +
+                  '</div>' +
+                '</div>' +
+                '<div class="mb-2.5">' +
+                  '<label class="field-label">Email Address *</label>' +
+                  '<input type="email" name="email" class="field-input" placeholder="you@gmail.com" required />' +
+                '</div>' +
+                '<div class="mb-2.5">' +
+                  '<label class="field-label">Password (Min 6 chars) *</label>' +
+                  '<div class="pw-group">' +
+                    '<input type="' + (showRegPw ? "text" : "password") + '" id="reg-pw" name="password" minlength="6" class="field-input" placeholder="Create password" required />' +
+                    '<button type="button" class="pw-eye-btn" data-action="toggle-pw" data-target="reg-pw" aria-label="Toggle Password">' + renderEyeSvg(showRegPw) + '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="mb-3.5">' +
+                  '<label class="field-label">Confirm Password *</label>' +
+                  '<div class="pw-group">' +
+                    '<input type="' + (showRegCpw ? "text" : "password") + '" id="reg-cpw" name="confirmPassword" minlength="6" class="field-input" placeholder="Re-enter password" required />' +
+                    '<button type="button" class="pw-eye-btn" data-action="toggle-pw" data-target="reg-cpw" aria-label="Toggle Confirm Password">' + renderEyeSvg(showRegCpw) + '</button>' +
+                  '</div>' +
+                '</div>' +
+                '<button type="submit" class="btn-action btn-gold">Create Player Account</button>' +
+              '</form>'
+            )) +
+
+            '<div class="card-box text-xs text-slate-400">' +
+              '<strong class="text-white">Need Help?</strong> Reach official support on Instagram ' +
+              '<a href="' + esc(state.config.igUrl || DEFAULT_IG_URL) + '" target="_blank" rel="noopener noreferrer" class="text-amber-400 font-extrabold">@hnxmxcro</a>.' +
+            '</div>' +
+          '</div>';
+      }
+
+      /* ======================================================================
+         8. PLAYER & ADMIN MAIN VIEWS
+      ====================================================================== */
+      function renderHomeTab(user) {
+        var latestNotice = Array.isArray(state.announcements) && state.announcements.length > 0 ? state.announcements[0] : null;
+        var filters = ["All", "FREE", "PAID", "BR Ranked", "Clash Squad"];
+        var visibleTours = state.tournaments.filter(function (t) {
+          if (ui.modeFilter === "All") return true;
+          if (ui.modeFilter === "FREE") return Number(t.entryFee || 0) === 0;
+          if (ui.modeFilter === "PAID") return Number(t.entryFee || 0) > 0;
+          return String(t.mode || "").toLowerCase().indexOf(ui.modeFilter.toLowerCase()) !== -1;
+        });
+
+        return '<div class="p-3.5">' +
+          (latestNotice ? (
+            '<div class="card-gold py-2.5 px-3 flex justify-between items-center gap-2 cursor-pointer" data-action="open-notices">' +
+              '<div class="min-w-0">' +
+                '<span class="tag-pill tag-red">' + esc(latestNotice.tag || "NOTICE") + '</span> ' +
+                '<strong class="text-xs text-amber-300">' + esc(latestNotice.title) + '</strong>' +
+                '<div class="text-[11px] text-slate-300 truncate mt-0.5">' + esc(latestNotice.message) + '</div>' +
+              '</div>' +
+              '<span class="text-[11px] font-extrabold text-amber-400 whitespace-nowrap">View (' + state.announcements.length + ') ›</span>' +
+            '</div>'
+          ) : '') +
+
+          renderBannerSlider() +
+
+          '<div class="text-base font-black mb-2">Tournaments & Scrims</div>' +
+          '<div class="flex gap-2 overflow-x-auto pb-2 mb-2.5">' +
+            filters.map(function (f) {
+              var act = ui.modeFilter === f;
+              return '<button type="button" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap border ' + (act ? 'bg-amber-500 border-amber-400 text-slate-950 font-extrabold' : 'bg-[#121723] border-slate-800 text-slate-300') + '" data-action="filter-mode" data-mode="' + esc(f) + '">' + esc(f) + '</button>';
+            }).join("") +
+          '</div>' +
+
+          (visibleTours.length === 0
+            ? '<div class="card-box text-center text-xs text-slate-400">No tournaments match "' + esc(ui.modeFilter) + '".</div>'
+            : visibleTours.map(function (t) { return renderScrimCard(t, user); }).join("")
+          ) +
+
+          renderLeaderboardSection() +
+          renderAdminDetailsCard() +
+        '</div>';
+      }
+
+      function renderTournamentsTab(user) {
+        return '<div class="p-3.5">' +
+          '<div class="flex justify-between items-center mb-2.5">' +
+            '<div class="text-lg font-black">All Scrims & Tournaments</div>' +
+            (user.role === "admin"
+              ? '<button type="button" class="btn-action btn-gold" style="width:auto;min-height:36px;padding:6px 12px;font-size:11.5px;" data-action="admin-goto-create">+ Create Scrim</button>'
+              : '<span class="tag-pill tag-gold">' + state.tournaments.length + ' ACTIVE</span>'
+            ) +
+          '</div>' +
+          state.tournaments.map(function (t) { return renderScrimCard(t, user); }).join("") +
+          renderLeaderboardSection() +
+        '</div>';
+      }
+
+      function renderMatchesTab(user) {
+        var myConfirmed = [];
+        var myPending = [];
+        state.tournaments.forEach(function (t) {
+          var b = (t.bookedSquads || []).find(function (x) { return x && x.userId === user.id; });
+          if (b) myConfirmed.push({ tour: t, booking: b });
+          var p = (t.pendingBookings || []).find(function (x) { return x && x.userId === user.id; });
+          if (p) myPending.push({ tour: t, pending: p });
+        });
+
+        return '<div class="p-3.5">' +
+          '<div class="text-lg font-black mb-2.5">My Booked Matches & Room ID</div>' +
+
+          myPending.map(function (item) {
+            return '<div class="card-gold">' +
+              '<div class="flex justify-between items-center mb-1">' +
+                '<span class="tag-pill tag-gold">⏳ PENDING ADMIN CONFIRMATION</span>' +
+                '<span class="text-xs font-extrabold text-amber-400">UTR: ' + esc(item.pending.utr) + '</span>' +
+              '</div>' +
+              '<div class="text-sm font-black">' + esc(item.tour.title) + '</div>' +
+              '<div class="text-xs text-slate-300 mt-1">Squad: <strong>' + esc(item.pending.teamName) + '</strong> • Entry: ₹' + Number(item.pending.amount || 0) + '</div>' +
+              '<div class="text-[11px] text-amber-200 mt-1">Once Admin confirms your payment, your Booking Slot # and Verified Receipt unlock automatically.</div>' +
+            '</div>';
+          }).join("") +
+
+          (myConfirmed.length === 0 && myPending.length === 0 ? (
+            '<div class="card-box text-center py-6">' +
+              '<div class="text-sm font-black mb-1">No Squad Slots Booked Yet</div>' +
+              '<div class="text-xs text-slate-400 mb-3">Book a tournament slot with your 4-player squad to receive your Slot # and Room ID/Password.</div>' +
+              '<button type="button" class="btn-action btn-gold" data-action="nav" data-tab="tournaments">Browse Tournaments</button>' +
+            '</div>'
+          ) : myConfirmed.map(function (item) {
+            var t = item.tour;
+            var b = item.booking;
+            var roomOpen = isRoomUnlocked(t);
+            var rec = state.paymentLogs.find(function (l) {
+              return l && l.userId === user.id && l.tournamentId === t.id && l.status === "verified";
+            });
+            return '<div class="card-gold">' +
+              '<div class="flex justify-between items-center gap-2 mb-1.5">' +
+                '<span class="tag-pill tag-gold text-[11px]">BOOKING SLOT #' + b.slotNo + '</span>' +
+                '<span class="countdown-badge" data-timer-ms="' + Number(t.startTimeMs || 0) + '"><span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> ' + formatTimer(t.startTimeMs) + '</span>' +
+              '</div>' +
+              '<div class="text-base font-black text-white">' + esc(t.title) + '</div>' +
+              '<div class="text-xs text-slate-300 mb-2">' + esc(t.scheduleText) + ' • Squad: <strong class="text-amber-400">' + esc(b.teamName) + '</strong></div>' +
+
+              '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2.5 mb-2.5 text-xs">' +
+                '<div class="text-[10px] font-extrabold text-amber-400 mb-1">4-PLAYER SQUAD ROSTER (SLOT #' + b.slotNo + ')</div>' +
+                '<div><strong>Player 1 (Captain):</strong> ' + esc(b.captainIgn) + ' — UID: <span class="text-green-400">' + esc(b.captainUid) + '</span></div>' +
+                (b.members || []).map(function (m, idx) {
+                  return '<div class="mt-0.5"><strong>Player ' + (idx + 2) + ':</strong> ' + esc(m.ign) + ' — UID: <span class="text-slate-300">' + esc(m.uid) + '</span></div>';
+                }).join("") +
+              '</div>' +
+
+              (roomOpen ? (
+                '<div class="bg-emerald-950/50 border border-emerald-500/45 rounded-xl p-2.5 mb-2.5">' +
+                  '<div class="text-[10.5px] font-black text-green-400 mb-1.5">🔓 CUSTOM ROOM CREDENTIALS UNLOCKED</div>' +
+                  '<div class="grid grid-cols-2 gap-2 mb-2">' +
+                    '<div class="bg-[#0d111b] p-2 rounded-lg border border-slate-800"><div class="text-[9.5px] text-slate-400">ROOM ID</div><div class="text-sm font-black text-white">' + esc(t.roomId) + '</div></div>' +
+                    '<div class="bg-[#0d111b] p-2 rounded-lg border border-slate-800"><div class="text-[9.5px] text-slate-400">PASSWORD</div><div class="text-sm font-black text-amber-400">' + esc(t.roomPass) + '</div></div>' +
+                  '</div>' +
+                  '<div class="grid grid-cols-3 gap-1.5">' +
+                    '<button type="button" class="btn-action btn-green" style="min-height:36px;padding:6px;font-size:11px;" data-action="copy-text" data-copy="' + esc(t.roomId) + '" data-label="Room ID">Copy Room ID</button>' +
+                    '<button type="button" class="btn-action btn-gold" style="min-height:36px;padding:6px;font-size:11px;" data-action="copy-text" data-copy="' + esc(t.roomPass) + '" data-label="Password">Copy Password</button>' +
+                    '<button type="button" class="btn-action" style="min-height:36px;padding:6px;font-size:11px;" data-action="copy-text" data-copy="Room ID: ' + esc(t.roomId) + ' | Pass: ' + esc(t.roomPass) + '" data-label="Room ID & Pass">Copy Both</button>' +
+                  '</div>' +
+                '</div>'
+              ) : (
+                '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2.5 text-xs text-slate-300 mb-2.5">' +
+                  '🔒 Room ID & Password unlock 10–15 minutes before match start.' +
+                '</div>'
+              )) +
+
+              (rec ? '<button type="button" class="btn-action btn-gold" style="min-height:38px;font-size:11.5px;" data-action="download-receipt" data-rid="' + esc(rec.receiptId) + '">⬇ Download Verified Receipt PNG</button>' : '') +
+            '</div>';
+          }).join("")) +
+        '</div>';
+      }
+
+      function renderWalletTab(user) {
+        var minWd = Math.max(1, Number(state.config.minWithdrawAmount || 50));
+        var winBal = Number(user.winBal || 0);
+        var depBal = Number(user.depositBal || 0);
+        var draftAmt = Math.max(1, Number(ui.upiDraftAmount || 50));
+        var draftPayer = ui.upiDraftPayer || user.name || "";
+        var upiReady = Boolean(ui.walletUpiLaunched);
+        var upiHref = makeUpiUrl(draftAmt, "BANGLA UNITY - " + (draftPayer || "Player"), "upi");
+        var intentHref = makeUpiUrl(draftAmt, "BANGLA UNITY - " + (draftPayer || "Player"), "intent");
+        var warnMsg = getPaymentWarning();
+
+        var myReceipts = state.paymentLogs.filter(function (l) { return l && l.userId === user.id; });
+        var myReqs = state.walletRequests.filter(function (r) { return r && r.userId === user.id; });
+
+        return '<div class="p-3.5">' +
+          '<div class="grid grid-cols-2 gap-2 mb-3">' +
+            '<div class="card-box mb-0">' +
+              '<div class="text-[10px] font-extrabold text-slate-400">PAID MATCH ENTRY</div>' +
+              '<div class="text-xl font-black text-white mt-0.5">₹' + depBal + '</div>' +
+              '<div class="text-[10px] text-slate-400 mt-0.5">Deposit Balance</div>' +
+            '</div>' +
+            '<div class="card-gold mb-0">' +
+              '<div class="text-[10px] font-extrabold text-amber-400">WINNINGS BALANCE</div>' +
+              '<div class="text-xl font-black text-green-400 mt-0.5">₹' + winBal + '</div>' +
+              '<div class="text-[10px] text-slate-400 mt-0.5">Min Withdraw: ₹' + minWd + '</div>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card-gold">' +
+            '<div class="flex justify-between items-center gap-2 mb-1.5">' +
+              '<div class="text-sm font-black">Direct Mobile UPI & Verified Receipt</div>' +
+              '<button type="button" class="btn-action" style="width:auto;min-height:32px;padding:4px 10px;font-size:11px;" data-action="copy-text" data-copy="' + esc(state.config.upiId) + '" data-label="UPI ID">Copy UPI</button>' +
+            '</div>' +
+            '<div class="text-xs font-extrabold text-amber-400 mb-2">UPI ID: ' + esc(state.config.upiId) + '</div>' +
+
+            '<div class="warning-card">' + esc(warnMsg) + '</div>' +
+
+            '<div class="bg-white rounded-xl p-2.5 text-center mb-2.5">' +
+              '<img src="' + esc(state.config.qrImageUrl) + '" alt="Official UPI QR" class="w-40 h-40 object-contain mx-auto block" onerror="this.style.display=\'none\'" />' +
+              '<div class="grid grid-cols-2 gap-1.5 mt-2">' +
+                '<a href="' + esc(state.config.qrImageUrl) + '" download="BANGLA_UNITY_UPI_QR.png" class="btn-action" style="min-height:34px;font-size:11px;">⬇ Download QR</a>' +
+                '<button type="button" class="btn-action btn-gold" style="min-height:34px;font-size:11px;" data-action="wallet-qr-scanned">✓ I Scanned Official QR</button>' +
+              '</div>' +
+            '</div>' +
+
+            '<div class="grid grid-cols-2 gap-2 mb-2.5">' +
+              '<div><label class="field-label">Amount (₹) *</label><input type="number" id="upi-pay-amount" min="1" class="field-input" value="' + draftAmt + '" /></div>' +
+              '<div><label class="field-label">Captain / Payer Name *</label><input type="text" id="upi-pay-name" class="field-input" value="' + esc(draftPayer) + '" placeholder="Your Name" /></div>' +
+            '</div>' +
+
+            '<a href="' + esc(upiHref) + '" target="_top" id="open-upi-apps-btn" class="btn-action btn-green mb-2.5" data-action="launch-upi-app" data-upi-url="' + esc(upiHref) + '" data-intent-url="' + esc(intentHref) + '">' +
+              '📲 Step 1: Pay Directly via Mobile UPI App' +
+            '</a>' +
+
+            '<form id="wallet-utr-form" style="' + (upiReady ? '' : 'opacity:0.65;') + '">' +
+              '<div class="text-[11px] font-black text-green-400 mb-1.5">STEP 2: ENTER 12-DIGIT UTR FROM YOUR UPI APP</div>' +
+              '<div class="mb-2">' +
+                '<label class="field-label">12-Digit UTR / Transaction Ref No *</label>' +
+                '<input type="text" name="utr" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" class="field-input" placeholder="e.g. 432981746512" ' + (upiReady ? 'required' : 'disabled') + ' />' +
+              '</div>' +
+              '<div class="mb-2.5">' +
+                '<label class="field-label">Payment Success Screenshot (Optional)</label>' +
+                '<input type="file" id="wallet-proof-file" accept="image/*" class="field-input" style="padding:8px;" ' + (upiReady ? '' : 'disabled') + ' />' +
+              '</div>' +
+              '<button type="submit" class="btn-action btn-gold" ' + (upiReady ? '' : 'disabled') + '>' +
+                (upiReady ? '✓ Step 3: Send Payment Proof to Admin' : '🔒 Locked: Tap Step 1 UPI App or Scanned QR First') +
+              '</button>' +
+            '</form>' +
+          '</div>' +
+
+          '<form id="withdraw-form" class="card-box">' +
+            '<div class="flex justify-between items-center mb-1.5">' +
+              '<div class="text-sm font-black">Withdraw Winnings</div>' +
+              '<span class="tag-pill tag-gold">MIN ₹' + minWd + '</span>' +
+            '</div>' +
+            '<div class="text-xs mb-2.5 ' + (winBal >= minWd ? 'text-green-400' : 'text-rose-300') + '">' +
+              (winBal >= minWd ? ('Available to withdraw: ₹' + winBal) : ('Minimum withdrawal is ₹' + minWd + '. Your Winnings balance is ₹' + winBal + '.')) +
+            '</div>' +
+            '<div class="grid grid-cols-2 gap-2 mb-2.5">' +
+              '<div><label class="field-label">Amount (Min ₹' + minWd + ') *</label><input type="number" name="amount" min="' + minWd + '" max="' + Math.max(minWd, winBal) + '" class="field-input" placeholder="Min ' + minWd + '" ' + (winBal >= minWd ? 'required' : 'disabled') + ' /></div>' +
+              '<div><label class="field-label">Your UPI ID *</label><input type="text" name="upiId" class="field-input" placeholder="yourname@upi" ' + (winBal >= minWd ? 'required' : 'disabled') + ' /></div>' +
+            '</div>' +
+            '<button type="submit" class="btn-action btn-green" ' + (winBal >= minWd ? '' : 'disabled') + '>' +
+              (winBal >= minWd ? 'Request Winnings Payout' : ('Locked (Minimum ₹' + minWd + ' Required)')) +
+            '</button>' +
+          '</form>' +
+
+          (myReceipts.length > 0 ? (
+            '<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Payment Records & Received Copies (' + myReceipts.length + ')</div>' +
+            myReceipts.map(function (r) {
+              var ok = r.status === "verified";
+              return '<div class="card-box">' +
+                '<div class="flex justify-between items-center mb-1">' +
+                  '<span class="tag-pill ' + (ok ? 'tag-green' : r.status === 'rejected' ? 'tag-red' : 'tag-gold') + '">' +
+                    (ok ? '✓ VERIFIED' : r.status === 'rejected' ? '✕ REJECTED' : '⏳ PENDING ADMIN') +
+                  '</span>' +
+                  '<strong class="text-green-400">₹' + Number(r.amount || 0) + '</strong>' +
+                '</div>' +
+                '<div class="text-xs font-extrabold">' + esc(r.tournamentTitle || "Wallet Top-up") + '</div>' +
+                '<div class="text-[11px] text-slate-400">UTR: ' + esc(r.utr) + ' • ' + niceDate(r.createdAt) + '</div>' +
+                (ok ? '<button type="button" class="btn-action btn-gold mt-2" style="min-height:36px;font-size:11.5px;" data-action="download-receipt" data-rid="' + esc(r.receiptId) + '">⬇ Download Received Copy PNG</button>' : '') +
+              '</div>';
+            }).join("")
+          ) : '') +
+
+          (myReqs.length > 0 ? (
+            '<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Withdrawal History (' + myReqs.length + ')</div>' +
+            myReqs.map(function (rq) {
+              return '<div class="card-box text-xs">' +
+                '<div class="flex justify-between items-center">' +
+                  '<strong>₹' + Number(rq.amount || 0) + ' → ' + esc(rq.upiId) + '</strong>' +
+                  '<span class="tag-pill ' + (rq.status === 'approved' ? 'tag-green' : rq.status === 'rejected' ? 'tag-red' : 'tag-gold') + '">' + esc(rq.status) + '</span>' +
+                '</div>' +
+                '<div class="text-[10.5px] text-slate-400 mt-1">' + niceDate(rq.createdAt) + '</div>' +
+              '</div>';
+            }).join("")
+          ) : '') +
+        '</div>';
+      }
+
+      function renderProfileTab(user) {
+        var team = user.team || { teamName: "", members: [] };
+        var m1 = (team.members && team.members[0]) || { ign: "", uid: "" };
+        var m2 = (team.members && team.members[1]) || { ign: "", uid: "" };
+        var m3 = (team.members && team.members[2]) || { ign: "", uid: "" };
+        var showChPw = Boolean(ui.showPw["change-pw"]);
+
+        return '<div class="p-3.5">' +
+          '<div class="card-gold">' +
+            '<span class="tag-pill tag-gold">' + (user.role === "admin" ? "ORGANISER / ADMIN" : "VERIFIED PLAYER") + '</span>' +
+            '<div class="text-lg font-black mt-1">' + esc(user.name) + '</div>' +
+            '<div class="text-xs font-extrabold text-amber-400">IGN: ' + esc(user.ign) + ' • UID: ' + esc(user.uid) + '</div>' +
+            '<div class="text-[11px] text-slate-400 mt-0.5">' + esc(user.email) + '</div>' +
+          '</div>' +
+
+          '<div class="grid grid-cols-3 gap-1.5 mb-3">' +
+            '<button type="button" class="btn-action ' + (ui.profileSub === "squad" ? "btn-gold" : "") + '" style="min-height:38px;font-size:11px;" data-action="profile-sub" data-sub="squad">My Team</button>' +
+            '<button type="button" class="btn-action ' + (ui.profileSub === "password" ? "btn-gold" : "") + '" style="min-height:38px;font-size:11px;" data-action="profile-sub" data-sub="password">Password</button>' +
+            '<button type="button" class="btn-action ' + (ui.profileSub === "rules" ? "btn-gold" : "") + '" style="min-height:38px;font-size:11px;" data-action="profile-sub" data-sub="rules">Rules & Support</button>' +
+          '</div>' +
+
+          (ui.profileSub === "squad" ? (
+            '<form id="save-team-form" class="card-box">' +
+              '<div class="text-sm font-black mb-1">My 4-Player Squad Roster</div>' +
+              '<div class="text-xs text-slate-400 mb-2.5">Save your Squad Name + 3 teammates (8–14 digit UIDs) to auto-fill slot bookings.</div>' +
+              '<div class="mb-2.5"><label class="field-label">Squad / Team Name *</label><input type="text" name="teamName" class="field-input" value="' + esc(team.teamName || "") + '" placeholder="e.g. RADHE RADHE" required /></div>' +
+              '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2.5 mb-2.5 text-xs"><strong>Player 1 (Captain):</strong> ' + esc(user.ign) + ' • UID: <span class="text-green-400">' + esc(user.uid) + '</span></div>' +
+              '<div class="grid grid-cols-2 gap-2 mb-2"><div><label class="field-label">Player 2 Name *</label><input type="text" name="m1Ign" class="field-input" value="' + esc(m1.ign) + '" placeholder="Teammate 1 IGN" required /></div><div><label class="field-label">Player 2 UID (8–14) *</label><input type="text" name="m1Uid" inputmode="numeric" pattern="[0-9]{8,14}" maxlength="14" class="field-input" value="' + esc(m1.uid) + '" placeholder="8–14 digits" required /></div></div>' +
+              '<div class="grid grid-cols-2 gap-2 mb-2"><div><label class="field-label">Player 3 Name *</label><input type="text" name="m2Ign" class="field-input" value="' + esc(m2.ign) + '" placeholder="Teammate 2 IGN" required /></div><div><label class="field-label">Player 3 UID (8–14) *</label><input type="text" name="m2Uid" inputmode="numeric" pattern="[0-9]{8,14}" maxlength="14" class="field-input" value="' + esc(m2.uid) + '" placeholder="8–14 digits" required /></div></div>' +
+              '<div class="grid grid-cols-2 gap-2 mb-3"><div><label class="field-label">Player 4 Name *</label><input type="text" name="m3Ign" class="field-input" value="' + esc(m3.ign) + '" placeholder="Teammate 3 IGN" required /></div><div><label class="field-label">Player 4 UID (8–14) *</label><input type="text" name="m3Uid" inputmode="numeric" pattern="[0-9]{8,14}" maxlength="14" class="field-input" value="' + esc(m3.uid) + '" placeholder="8–14 digits" required /></div></div>' +
+              '<button type="submit" class="btn-action btn-gold">Save & Lock 4-Player Squad</button>' +
+            '</form>'
+          ) : ui.profileSub === "password" ? (
+            '<form id="change-pw-form" class="card-box">' +
+              '<div class="text-sm font-black mb-2.5">Change Account Password</div>' +
+              '<div class="mb-3">' +
+                '<label class="field-label">New Password (Min 6 chars) *</label>' +
+                '<div class="pw-group">' +
+                  '<input type="' + (showChPw ? "text" : "password") + '" id="change-pw" name="newPassword" minlength="6" class="field-input" placeholder="Enter new password" required />' +
+                  '<button type="button" class="pw-eye-btn" data-action="toggle-pw" data-target="change-pw" aria-label="Toggle Password">' + renderEyeSvg(showChPw) + '</button>' +
+                '</div>' +
+              '</div>' +
+              '<button type="submit" class="btn-action btn-gold">Update Password</button>' +
+            '</form>'
+          ) : (
+            '<div>' +
+              renderAdminDetailsCard() +
+              '<div class="card-box">' +
+                '<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Official Match Rules & Point System</div>' +
+                '<div class="text-xs text-slate-300 whitespace-pre-line leading-relaxed">' + esc(state.config.rulesText) + '</div>' +
+              '</div>' +
+              '<form id="report-form" class="card-box">' +
+                '<div class="text-sm font-black mb-2">Report Hacker / Issue</div>' +
+                '<div class="mb-2"><label class="field-label">Suspect UID (8–14 digits)</label><input type="text" name="suspectUid" inputmode="numeric" maxlength="14" class="field-input" placeholder="Optional UID" /></div>' +
+                '<div class="mb-2.5"><label class="field-label">Describe Issue *</label><textarea name="reason" class="field-textarea" placeholder="Match name, slot #, or issue..." required></textarea></div>' +
+                '<button type="submit" class="btn-action btn-crimson">Submit Report to Admin</button>' +
+              '</form>' +
+            '</div>'
+          )) +
+
+          '<button type="button" class="btn-action btn-crimson" data-action="logout">Sign Out</button>' +
+        '</div>';
+      }
+
+      /* ======================================================================
+         9. ADMIN PANEL • BANGLA UNITY (ORGANISER BADGE & 8+ ACTION TILES)
+      ====================================================================== */
+      function renderAdminTab(user) {
+        if (!user || user.role !== "admin") return renderHomeTab(user);
+
+        var totalBooked = state.tournaments.reduce(function (s, t) { return s + ((t.bookedSquads && t.bookedSquads.length) || 0); }, 0);
+        var pendingPays = state.paymentLogs.filter(function (p) { return p && p.status === "pending"; });
+        var pendingWds = state.walletRequests.filter(function (r) { return r && r.status === "pending"; });
+        var editTour = ui.editingTourId ? state.tournaments.find(function (t) { return t && t.id === ui.editingTourId; }) : null;
+        var showAdminPw = Boolean(ui.showPw["admin-set-pw"]);
+        var ad = (state.config && state.config.adminDetails) || {};
+
+        var actionTiles = [
+          ["create-scrim", "+ Create Scrim", true],
+          ["slots", "Matches & Slots (" + totalBooked + ")", false],
+          ["notifications", "Notifications (" + state.announcements.length + ")", false],
+          ["leaderboard", "🏆 Leaderboard (" + state.leaderboards.length + ")", false],
+          ["qr-upi", "QR & UPI Settings", false],
+          ["banners", "Banners / Events (" + state.banners.length + ")", false],
+          ["payments", "Payments & Payouts (" + (pendingPays.length + pendingWds.length) + ")", false],
+          ["settings", "⚙ App & Admin Settings", false]
+        ];
+
+        return '<div class="p-3.5">' +
+          '<div class="flex justify-between items-center mb-2.5">' +
+            '<div class="text-lg font-black text-amber-400">Admin Panel • ' + esc(state.config.appName) + '</div>' +
+            '<span class="tag-pill tag-red">ORGANISER</span>' +
+          '</div>' +
+
+          '<div class="grid grid-cols-2 gap-2 mb-3">' +
+            actionTiles.map(function (tile) {
+              var k = tile[0];
+              var lbl = tile[1];
+              var highlight = tile[2];
+              var active = ui.adminTab === k;
+              return '<button type="button" class="btn-action ' + (active ? 'btn-gold' : '') + '" style="min-height:40px;font-size:11.5px;' + (!active && highlight ? 'border-color:rgba(245,158,11,0.5);color:#fbbf24;' : '') + '" data-action="admin-tab" data-atab="' + k + '">' + esc(lbl) + '</button>';
+            }).join("") +
+          '</div>' +
+
+          (ui.adminTab === "create-scrim" || editTour ? (
+            '<form id="admin-tour-form" class="card-gold">' +
+              '<div class="flex justify-between items-center mb-2.5">' +
+                '<div class="text-sm font-black">' + (editTour ? '✎ Edit Match, Room ID & Countdown' : '+ Create New Scrim / Tournament') + '</div>' +
+                (editTour ? '<button type="button" class="btn-action" style="width:auto;min-height:30px;padding:3px 9px;font-size:10.5px;" data-action="admin-cancel-edit">Cancel</button>' : '') +
+              '</div>' +
+              '<input type="hidden" name="tourId" value="' + esc(editTour ? editTour.id : '') + '" />' +
+              '<div class="mb-2"><label class="field-label">Tournament Title *</label><input type="text" name="title" class="field-input" value="' + esc(editTour ? editTour.title : '') + '" placeholder="e.g. BANGLA UNITY SCRIMS #03" required /></div>' +
+              '<div class="grid grid-cols-3 gap-1.5 mb-2">' +
+                '<div><label class="field-label">Mode</label><input type="text" name="mode" class="field-input" value="' + esc(editTour ? editTour.mode : 'BR Ranked') + '" /></div>' +
+                '<div><label class="field-label">Format</label><input type="text" name="format" class="field-input" value="' + esc(editTour ? editTour.format : 'SQUAD') + '" /></div>' +
+                '<div><label class="field-label">Map</label><input type="text" name="map" class="field-input" value="' + esc(editTour ? editTour.map : 'Bermuda') + '" /></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-2 mb-2">' +
+                '<div><label class="field-label">Date & Time Text *</label><input type="text" name="scheduleText" class="field-input" value="' + esc(editTour ? editTour.scheduleText : 'Tonight • 09:30 PM') + '" required /></div>' +
+                '<div><label class="field-label">Starts In (Minutes)</label><input type="number" name="startsInMins" min="1" class="field-input" value="' + (editTour ? Math.max(1, Math.round((Number(editTour.startTimeMs || Date.now()) - Date.now()) / 60000)) : 60) + '" /></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-4 gap-1.5 mb-2">' +
+                '<div><label class="field-label">Prize (₹)</label><input type="number" name="prizePool" min="0" class="field-input" value="' + Number(editTour ? editTour.prizePool : 1000) + '" /></div>' +
+                '<div><label class="field-label">Kill (₹)</label><input type="number" name="perKill" min="0" class="field-input" value="' + Number(editTour ? editTour.perKill : 15) + '" /></div>' +
+                '<div><label class="field-label">Entry (₹)</label><input type="number" name="entryFee" min="0" class="field-input" value="' + Number(editTour ? editTour.entryFee : 0) + '" /></div>' +
+                '<div><label class="field-label">Max Slots</label><input type="number" name="totalSlots" min="2" max="48" class="field-input" value="' + Number(editTour ? editTour.totalSlots : 12) + '" /></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-2 mb-2.5">' +
+                '<div><label class="field-label">Custom Room ID</label><input type="text" name="roomId" class="field-input" value="' + esc(editTour ? editTour.roomId : '') + '" placeholder="Publish 10–15m before" /></div>' +
+                '<div><label class="field-label">Room Password</label><input type="text" name="roomPass" class="field-input" value="' + esc(editTour ? editTour.roomPass : '') + '" placeholder="Room Password" /></div>' +
+              '</div>' +
+              '<button type="submit" class="btn-action btn-gold">' + (editTour ? 'Save & Sync Live to All Players' : 'Publish Scrim Live Now') + '</button>' +
+            '</form>'
+          ) : '') +
+
+          (ui.adminTab === "slots" ? (
+            '<div>' +
+              state.tournaments.map(function (t) {
+                var squads = Array.isArray(t.bookedSquads) ? t.bookedSquads : [];
+                return '<div class="card-box">' +
+                  '<div class="flex justify-between items-center mb-1">' +
+                    '<strong class="text-sm">' + esc(t.title) + '</strong>' +
+                    '<span class="text-xs font-extrabold text-amber-400">' + squads.length + '/' + t.totalSlots + ' slots</span>' +
+                  '</div>' +
+                  '<div class="text-xs text-slate-400 mb-2">' + esc(t.scheduleText) + ' • Entry ₹' + t.entryFee + ' • Prize ₹' + t.prizePool + '</div>' +
+                  '<div class="grid grid-cols-2 gap-2 mb-2">' +
+                    '<button type="button" class="btn-action btn-gold" style="min-height:36px;font-size:11.5px;" data-action="admin-edit-match" data-tid="' + esc(t.id) + '">Edit Match / Room</button>' +
+                    '<button type="button" class="btn-action btn-crimson" style="min-height:36px;font-size:11.5px;" data-action="admin-delete-match" data-tid="' + esc(t.id) + '">Delete Match</button>' +
+                  '</div>' +
+                  '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2.5 text-xs">' +
+                    '<div class="text-[10px] font-extrabold text-amber-400 mb-1">REGISTERED SQUADS (' + squads.length + ')</div>' +
+                    (squads.length === 0
+                      ? '<div class="text-slate-400">No confirmed squads yet.</div>'
+                      : squads.map(function (sq) {
+                          return '<div class="py-1.5 border-t border-slate-800/80">' +
+                            '<div><strong class="text-amber-400">Slot #' + sq.slotNo + ' ' + esc(sq.teamName) + '</strong> (Player 1 Cap: ' + esc(sq.captainIgn) + ' • ' + esc(sq.captainUid) + ')</div>' +
+                            '<div class="text-[10.5px] text-slate-400">' +
+                              (sq.members || []).map(function (m, idx) {
+                                return 'Player ' + (idx + 2) + ': ' + esc(m.ign) + ' (' + esc(m.uid) + ')';
+                              }).join(' | ') +
+                            '</div>' +
+                          '</div>';
+                        }).join("")
+                    ) +
+                  '</div>' +
+                '</div>';
+              }).join("") +
+            '</div>'
+          ) : '') +
+
+          (ui.adminTab === "notifications" ? (
+            '<div>' +
+              '<form id="admin-notify-form" class="card-gold">' +
+                '<div class="text-sm font-black mb-2">📢 Publish Live Notification to Players</div>' +
+                '<div class="grid grid-cols-2 gap-2 mb-2">' +
+                  '<div><label class="field-label">Badge</label><select name="tag" class="field-select"><option value="NOTICE">NOTICE</option><option value="ROOM ALERT">ROOM ALERT</option><option value="URGENT">URGENT</option></select></div>' +
+                  '<div><label class="field-label">Title *</label><input type="text" name="title" class="field-input" placeholder="e.g. Room ID Released!" required /></div>' +
+                '</div>' +
+                '<div class="mb-2.5"><label class="field-label">Message *</label><textarea name="message" class="field-textarea" placeholder="Write announcement..." required></textarea></div>' +
+                '<button type="submit" class="btn-action btn-gold">Send Live Notification</button>' +
+              '</form>' +
+              state.announcements.map(function (a) {
+                return '<div class="card-box">' +
+                  '<div class="flex justify-between items-center"><span class="tag-pill tag-gold">' + esc(a.tag || "NOTICE") + '</span><span class="text-[10px] text-slate-400">' + niceDate(a.createdAt) + '</span></div>' +
+                  '<div class="text-xs font-extrabold mt-1">' + esc(a.title) + '</div>' +
+                  '<div class="text-xs text-slate-300 mt-0.5">' + esc(a.message) + '</div>' +
+                '</div>';
+              }).join("") +
+            '</div>'
+          ) : '') +
+
+          (ui.adminTab === "leaderboard" ? (
+            '<div>' +
+              '<form id="admin-lb-form" class="card-gold">' +
+                '<div class="flex justify-between items-center mb-1.5">' +
+                  '<div class="text-sm font-black">🏆 ' + (ui.editingLbId ? 'Edit Point Table' : 'Create Tournament Point Table') + '</div>' +
+                  (ui.editingLbId ? '<button type="button" class="btn-action" style="width:auto;min-height:28px;padding:2px 8px;font-size:10px;" data-action="lb-reset">+ New</button>' : '') +
+                '</div>' +
+                '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2 text-[10.5px] text-slate-300 mb-2.5">' +
+                  '<strong class="text-amber-400">Auto Formula:</strong> 1 Kill = <strong>1 Pt</strong> | Place: 1st=<strong>12</strong>, 2nd=<strong>9</strong>, 3rd=<strong>8</strong>, 4th=<strong>7</strong>, 5th=<strong>6</strong>, 6th=<strong>5</strong>, 7th=<strong>4</strong>, 8th=<strong>3</strong>, 9th=<strong>2</strong>, 10th=<strong>1</strong>, 11th=<strong>0</strong>, 12th=<strong>0</strong>' +
+                '</div>' +
+                '<div class="grid grid-cols-2 gap-2 mb-2.5">' +
+                  '<div><label class="field-label">Tournament Name *</label><input type="text" id="lb-tour-title" name="tournamentTitle" class="field-input" value="' + esc(ui.draftLbTitle || (state.tournaments[0] && state.tournaments[0].title) || '') + '" required /></div>' +
+                  '<div><label class="field-label">Total Prize Pool (₹) *</label><input type="number" id="lb-prize-pool" name="prizePool" min="0" class="field-input" value="' + Number(ui.draftLbPrizePool || 0) + '" required /></div>' +
+                '</div>' +
+                '<div class="flex justify-between items-center mb-1.5">' +
+                  '<span class="text-[11px] font-black text-amber-400">RANKED ROWS (' + ui.draftLbRows.length + ')</span>' +
+                  '<button type="button" class="btn-action btn-green" style="width:auto;min-height:28px;padding:2px 9px;font-size:10.5px;" data-action="lb-add-row">+ Add Team / Rank</button>' +
+                '</div>' +
+                '<div class="flex flex-col gap-2 mb-2.5">' +
+                  ui.draftLbRows.map(function (row, idx) {
+                    var rNum = Math.max(1, parseInt(row.rankNum, 10) || (idx + 1));
+                    var kCnt = Math.max(0, parseInt(row.killsCount, 10) || 0);
+                    var pPts = row.placePts !== undefined ? Number(row.placePts) : getPlacementPts(rNum);
+                    var tot = pPts + kCnt;
+                    var opts = [];
+                    for (var rk = 1; rk <= 15; rk++) {
+                      opts.push('<option value="' + rk + '"' + (rk === rNum ? ' selected' : '') + '>' + ordinalRank(rk) + ' (' + getPlacementPts(rk) + ' pts)</option>');
+                    }
+                    return '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2">' +
+                      '<div class="flex justify-between items-center mb-1.5">' +
+                        '<span class="tag-pill tag-gold">ROW #' + (idx + 1) + ' • TOTAL: ' + tot + ' PTS</span>' +
+                        (ui.draftLbRows.length > 1 ? '<button type="button" class="btn-action btn-crimson" style="width:auto;min-height:24px;padding:1px 7px;font-size:10px;" data-action="lb-remove-row" data-ridx="' + idx + '">✕</button>' : '') +
+                      '</div>' +
+                      '<div class="grid grid-cols-2 gap-1.5 mb-1.5">' +
+                        '<div><label class="field-label">Placement *</label><select data-lb-field="rankNum" data-ridx="' + idx + '" class="field-select" style="padding:7px 8px;">' + opts.join("") + '</select></div>' +
+                        '<div><label class="field-label">Team Name *</label><input type="text" data-lb-field="teamName" data-ridx="' + idx + '" class="field-input" style="padding:7px 8px;" value="' + esc(row.teamName || '') + '" placeholder="Team Name" required /></div>' +
+                      '</div>' +
+                      '<div class="grid grid-cols-4 gap-1.5">' +
+                        '<div><label class="field-label">Captain *</label><input type="text" data-lb-field="playerName" data-ridx="' + idx + '" class="field-input" style="padding:7px 8px;" value="' + esc(row.playerName || '') + '" placeholder="Name" required /></div>' +
+                        '<div><label class="field-label">Kills</label><input type="number" data-lb-field="killsCount" data-ridx="' + idx + '" min="0" class="field-input" style="padding:7px 8px;" value="' + kCnt + '" /></div>' +
+                        '<div><label class="field-label">Total</label><input type="number" id="lb-tot-' + idx + '" class="field-input text-amber-400 font-black" style="padding:7px 8px;" value="' + tot + '" readonly /></div>' +
+                        '<div><label class="field-label">Prize ₹</label><input type="number" data-lb-field="prize" data-ridx="' + idx + '" min="0" class="field-input" style="padding:7px 8px;" value="' + Number(row.prize || 0) + '" /></div>' +
+                      '</div>' +
+                    '</div>';
+                  }).join("") +
+                '</div>' +
+                '<button type="submit" class="btn-action btn-gold">🏆 Publish Point Table Live</button>' +
+              '</form>' +
+              state.leaderboards.map(function (lb) {
+                return '<div class="card-box">' +
+                  '<div class="flex justify-between items-center mb-1">' +
+                    '<strong class="text-sm text-amber-400">' + esc(lb.tournamentTitle) + '</strong>' +
+                    '<div class="flex gap-1.5">' +
+                      '<button type="button" class="btn-action" style="width:auto;min-height:28px;padding:2px 8px;font-size:10px;" data-action="lb-edit" data-lbid="' + esc(lb.id) + '">✎ Edit</button>' +
+                      '<button type="button" class="btn-action btn-crimson" style="width:auto;min-height:28px;padding:2px 8px;font-size:10px;" data-action="lb-delete" data-lbid="' + esc(lb.id) + '">Del</button>' +
+                    '</div>' +
+                  '</div>' +
+                  (lb.entries || []).map(function (ent) {
+                    return '<div class="text-[11px] text-slate-300 py-0.5"><strong class="text-amber-400">' + esc(ent.rank) + ':</strong> ' + esc(ent.teamName) + ' (' + esc(ent.playerName) + ') • ' + Number(ent.totalPts || 0) + ' Pts • <strong class="text-green-400">₹' + Number(ent.prize || 0) + '</strong></div>';
+                  }).join("") +
+                '</div>';
+              }).join("") +
+            '</div>'
+          ) : '') +
+
+          (ui.adminTab === "qr-upi" ? (
+            '<form id="admin-qr-upi-form" class="card-gold">' +
+              '<div class="text-sm font-black mb-2.5">QR Scanner, UPI ID & Payment Warning</div>' +
+              '<div class="mb-2"><label class="field-label">Official UPI ID *</label><input type="text" name="upiId" class="field-input" value="' + esc(state.config.upiId) + '" required /></div>' +
+              '<div class="mb-2"><label class="field-label">Payment Warning Banner *</label><textarea name="paymentWarningText" class="field-textarea" required>' + esc(getPaymentWarning()) + '</textarea></div>' +
+              '<div class="mb-2"><label class="field-label">Upload QR Photo Directly from Gallery</label><input type="file" id="admin-qr-file" accept="image/*" class="field-input" style="padding:8px;" /></div>' +
+              '<div class="mb-2.5"><label class="field-label">Or QR Image URL</label><input type="text" name="qrImageUrl" class="field-input" value="' + esc(state.config.qrImageUrl) + '" /></div>' +
+              '<button type="submit" class="btn-action btn-gold">Save QR, UPI & Warning Live</button>' +
+            '</form>'
+          ) : '') +
+
+          (ui.adminTab === "banners" ? (
+            '<div>' +
+              '<form id="admin-banner-size-form" class="card-box">' +
+                '<div class="text-sm font-black mb-2">Customize Home Banner Size</div>' +
+                '<div class="grid grid-cols-2 gap-2 mb-2">' +
+                  '<div><label class="field-label">Preset</label><select id="admin-banner-preset" name="bannerPreset" class="field-select"><option value="compact"' + (state.config.bannerPreset === "compact" ? " selected" : "") + '>Compact (135px)</option><option value="standard"' + (state.config.bannerPreset === "standard" ? " selected" : "") + '>Standard (172px)</option><option value="tall"' + (state.config.bannerPreset === "tall" ? " selected" : "") + '>Tall (225px)</option></select></div>' +
+                  '<div><label class="field-label">Height (110–340px)</label><input type="number" id="admin-banner-height" name="bannerHeightPx" min="110" max="340" class="field-input" value="' + Number(state.config.bannerHeightPx || 172) + '" /></div>' +
+                '</div>' +
+                '<button type="submit" class="btn-action btn-gold">Apply Banner Size Live</button>' +
+              '</form>' +
+              '<form id="admin-add-banner-form" class="card-gold">' +
+                '<div class="text-sm font-black mb-2">+ Add Banner (Direct Photo Upload)</div>' +
+                '<div class="grid grid-cols-2 gap-2 mb-2">' +
+                  '<div><label class="field-label">Badge</label><input type="text" name="badge" class="field-input" value="EVENT" /></div>' +
+                  '<div><label class="field-label">Title *</label><input type="text" name="title" class="field-input" placeholder="BANGLA UNITY FINALS" required /></div>' +
+                '</div>' +
+                '<div class="mb-2"><label class="field-label">Subtitle *</label><input type="text" name="subtitle" class="field-input" value="Organised by HNX MXCRO" required /></div>' +
+                '<div class="mb-2"><label class="field-label">Upload Photo Directly from Gallery</label><input type="file" id="admin-banner-file" accept="image/*" class="field-input" style="padding:8px;" /></div>' +
+                '<div class="mb-2.5"><label class="field-label">Or Image URL (Optional)</label><input type="text" name="imageUrl" class="field-input" placeholder="https://..." /></div>' +
+                '<button type="submit" class="btn-action btn-gold">Add Banner Live</button>' +
+              '</form>' +
+              state.banners.map(function (b, idx) {
+                return '<div class="card-box flex justify-between items-center gap-2">' +
+                  '<div class="min-w-0"><strong class="text-xs">' + esc(b.title) + '</strong><div class="text-[11px] text-slate-400 truncate">' + esc(b.subtitle) + '</div></div>' +
+                  (state.banners.length > 1 ? '<button type="button" class="btn-action btn-crimson" style="width:auto;min-height:30px;padding:3px 9px;font-size:10.5px;" data-action="admin-delete-banner" data-bidx="' + idx + '">Delete</button>' : '') +
+                '</div>';
+              }).join("") +
+            '</div>'
+          ) : '') +
+
+          (ui.adminTab === "payments" ? (
+            '<div>' +
+              '<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Player Payment Proofs (' + state.paymentLogs.length + ')</div>' +
+              (state.paymentLogs.length === 0
+                ? '<div class="card-box text-xs text-slate-400">No payment submissions yet.</div>'
+                : state.paymentLogs.map(function (p) {
+                    var isPending = p.status === "pending";
+                    return '<div class="card-gold">' +
+                      '<div class="flex justify-between items-center mb-1">' +
+                        '<span class="tag-pill ' + (p.status === 'verified' ? 'tag-green' : p.status === 'rejected' ? 'tag-red' : 'tag-gold') + '">' + esc(p.status) + '</span>' +
+                        '<strong class="text-sm text-green-400">₹' + Number(p.amount || 0) + '</strong>' +
+                      '</div>' +
+                      '<div class="text-xs font-black">Team: ' + esc(p.teamName || "Wallet Top-up") + ' • Cap: ' + esc(p.captainName) + '</div>' +
+                      '<div class="text-[11px] text-slate-300 mt-0.5">Match: ' + esc(p.tournamentTitle || "Wallet Deposit") + '</div>' +
+                      '<div class="flex items-center gap-2 mt-1 text-xs">' +
+                        '<span class="text-amber-400 font-extrabold">12-Digit UTR: ' + esc(p.utr) + '</span>' +
+                        '<button type="button" class="btn-action" style="width:auto;min-height:26px;padding:2px 8px;font-size:10px;" data-action="copy-text" data-copy="' + esc(p.utr) + '" data-label="UTR">Copy UTR</button>' +
+                      '</div>' +
+                      (p.proofImage ? '<div class="mt-2"><img src="' + esc(p.proofImage) + '" alt="Payment Proof" class="max-h-40 rounded-xl border border-slate-700" /></div>' : '') +
+                      (isPending ? (
+                        '<div class="grid grid-cols-2 gap-2 mt-2.5">' +
+                          '<button type="button" class="btn-action btn-green" data-action="admin-verify-pay" data-pid="' + esc(p.id) + '" data-decision="verified">✓ Confirm & Unlock Slot/Receipt</button>' +
+                          '<button type="button" class="btn-action btn-crimson" data-action="admin-verify-pay" data-pid="' + esc(p.id) + '" data-decision="rejected">✕ Reject</button>' +
+                        '</div>'
+                      ) : '') +
+                    '</div>';
+                  }).join("")
+              ) +
+
+              '<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2">Winnings Withdrawal Requests (' + state.walletRequests.length + ')</div>' +
+              (state.walletRequests.length === 0
+                ? '<div class="card-box text-xs text-slate-400">No withdrawal requests yet.</div>'
+                : state.walletRequests.map(function (rq) {
+                    return '<div class="card-box">' +
+                      '<div class="flex justify-between items-center">' +
+                        '<strong class="text-xs">' + esc(rq.userName) + ' — ₹' + Number(rq.amount || 0) + '</strong>' +
+                        '<span class="tag-pill ' + (rq.status === 'approved' ? 'tag-green' : rq.status === 'rejected' ? 'tag-red' : 'tag-gold') + '">' + esc(rq.status) + '</span>' +
+                      '</div>' +
+                      '<div class="text-[11px] text-amber-400 mt-0.5">UPI: ' + esc(rq.upiId) + '</div>' +
+                      (rq.status === "pending" ? (
+                        '<div class="grid grid-cols-2 gap-2 mt-2">' +
+                          '<button type="button" class="btn-action btn-green" style="min-height:36px;" data-action="admin-wallet-req" data-reqid="' + esc(rq.id) + '" data-decision="approved">✓ Mark Paid</button>' +
+                          '<button type="button" class="btn-action btn-crimson" style="min-height:36px;" data-action="admin-wallet-req" data-reqid="' + esc(rq.id) + '" data-decision="rejected">✕ Reject & Refund</button>' +
+                        '</div>'
+                      ) : '') +
+                    '</div>';
+                  }).join("")
+              ) +
+            '</div>'
+          ) : '') +
+
+          (ui.adminTab === "settings" ? (
+            '<form id="admin-settings-form" class="card-gold">' +
+              '<div class="text-sm font-black mb-2.5">App, Logo, Admin Details & Withdrawal Settings</div>' +
+              '<div class="grid grid-cols-2 gap-2 mb-2">' +
+                '<div><label class="field-label">App Name</label><input type="text" name="appName" class="field-input" value="' + esc(state.config.appName) + '" /></div>' +
+                '<div><label class="field-label">Subtitle</label><input type="text" name="subtitle" class="field-input" value="' + esc(state.config.subtitle) + '" /></div>' +
+              '</div>' +
+              '<div class="mb-2"><label class="field-label">Upload Custom App Logo (Gallery)</label><input type="file" id="admin-logo-file" accept="image/*" class="field-input" style="padding:8px;" /></div>' +
+              '<div class="grid grid-cols-2 gap-2 mb-2">' +
+                '<div><label class="field-label">Min Withdraw Limit (₹)</label><input type="number" name="minWithdrawAmount" min="1" class="field-input" value="' + Number(state.config.minWithdrawAmount || 50) + '" /></div>' +
+                '<div><label class="field-label">Instagram Support URL</label><input type="text" name="igUrl" class="field-input" value="' + esc(state.config.igUrl || DEFAULT_IG_URL) + '" /></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-2 mb-2">' +
+                '<div><label class="field-label">Admin Game Name</label><input type="text" name="adminGameName" class="field-input" value="' + esc(ad.gameName || "HNX MXCRO") + '" /></div>' +
+                '<div><label class="field-label">Admin Game UID</label><input type="text" name="adminGameUid" class="field-input" value="' + esc(ad.gameUid || DEFAULT_ORGANIZER_UID) + '" /></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-2 mb-2">' +
+                '<div><label class="field-label">Admin Real Name</label><input type="text" name="adminRealName" class="field-input" value="' + esc(ad.realName || "KRISHNA KANTA MALLIK") + '" /></div>' +
+                '<div><label class="field-label">Admin Location</label><input type="text" name="adminLocation" class="field-input" value="' + esc(ad.location || "WEST BENGAL, PURBA MEDINIPUR") + '" /></div>' +
+              '</div>' +
+              '<div class="grid grid-cols-2 gap-2 mb-2">' +
+                '<div><label class="field-label">Admin Login Email</label><input type="email" name="adminEmail" class="field-input" value="' + esc(state.config.adminEmail) + '" /></div>' +
+                '<div>' +
+                  '<label class="field-label">Admin Password</label>' +
+                  '<div class="pw-group">' +
+                    '<input type="' + (showAdminPw ? "text" : "password") + '" id="admin-set-pw" name="adminPassword" class="field-input" value="' + esc(state.config.adminPassword) + '" />' +
+                    '<button type="button" class="pw-eye-btn" data-action="toggle-pw" data-target="admin-set-pw" aria-label="Toggle Password">' + renderEyeSvg(showAdminPw) + '</button>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="mb-2.5"><label class="field-label">Match Rules & Point System</label><textarea name="rulesText" class="field-textarea">' + esc(state.config.rulesText) + '</textarea></div>' +
+              '<button type="submit" class="btn-action btn-gold">Save & Sync All Settings Live</button>' +
+            '</form>'
+          ) : '') +
+        '</div>';
+      }
+
+      /* ======================================================================
+         10. DETAILS & 3-STEP SLOT BOOKING MODALS
+      ====================================================================== */
+      function openDetailsModal(tid, user) {
+        var t = state.tournaments.find(function (x) { return x && x.id === tid; });
+        if (!t) return;
+        var booked = Array.isArray(t.bookedSquads) ? t.bookedSquads : [];
+        var myBooked = user ? booked.find(function (b) { return b && b.userId === user.id; }) : null;
+        var roomOpen = isRoomUnlocked(t);
+
+        showModal(
+          '<div class="flex justify-between items-center mb-2">' +
+            '<div class="text-base font-black">' + esc(t.title) + '</div>' +
+            '<button type="button" class="w-8 h-8 rounded-lg border border-slate-700 bg-[#0d111b] text-xs font-black" data-action="close-modal">✕</button>' +
+          '</div>' +
+          '<div class="text-xs text-slate-400 mb-2.5">' + esc(t.mode) + ' • ' + esc(t.format) + ' • ' + esc(t.map) + ' • ' + esc(t.scheduleText) + '</div>' +
+
+          (myBooked && roomOpen ? (
+            '<div class="bg-emerald-950/60 border border-emerald-500/45 rounded-xl p-2.5 mb-2.5">' +
+              '<div class="text-[11px] font-black text-green-400 mb-1">🔓 ROOM ID & PASSWORD (SLOT #' + myBooked.slotNo + ')</div>' +
+              '<div class="text-xs font-black mb-2">ID: ' + esc(t.roomId) + ' • PASS: <span class="text-amber-400">' + esc(t.roomPass) + '</span></div>' +
+              '<div class="grid grid-cols-3 gap-1.5">' +
+                '<button type="button" class="btn-action btn-green" style="min-height:34px;padding:5px;font-size:10.5px;" data-action="copy-text" data-copy="' + esc(t.roomId) + '" data-label="Room ID">Copy Room ID</button>' +
+                '<button type="button" class="btn-action btn-gold" style="min-height:34px;padding:5px;font-size:10.5px;" data-action="copy-text" data-copy="' + esc(t.roomPass) + '" data-label="Password">Copy Password</button>' +
+                '<button type="button" class="btn-action" style="min-height:34px;padding:5px;font-size:10.5px;" data-action="copy-text" data-copy="Room ID: ' + esc(t.roomId) + ' | Pass: ' + esc(t.roomPass) + '" data-label="Room ID & Pass">Copy Both</button>' +
+              '</div>' +
+            '</div>'
+          ) : (
+            '<div class="bg-emerald-950/40 border border-emerald-500/30 rounded-xl p-2.5 text-xs text-emerald-200 mb-2.5">' +
+              '🔐 Room ID & Password unlock 10–15 minutes before match start.' +
+            '</div>'
+          )) +
+
+          '<div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1.5">Confirmed Squads (' + booked.length + '/' + t.totalSlots + ')</div>' +
+          '<div class="flex flex-col gap-1.5 mb-3">' +
+            (booked.length === 0
+              ? '<div class="text-xs text-slate-400">No confirmed squads yet.</div>'
+              : booked.map(function (sq) {
+                  return '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2 text-xs">' +
+                    '<div><strong class="text-amber-400">Slot #' + sq.slotNo + ' ' + esc(sq.teamName) + '</strong> • Player 1 (Cap): ' + esc(sq.captainIgn) + ' (' + esc(sq.captainUid) + ')</div>' +
+                    '<div class="text-[10.5px] text-slate-400 mt-0.5">' +
+                      (sq.members || []).map(function (m, idx) {
+                        return 'Player ' + (idx + 2) + ': ' + esc(m.ign) + ' (' + esc(m.uid) + ')';
+                      }).join(' • ') +
+                    '</div>' +
+                  '</div>';
+                }).join("")
+            ) +
+          '</div>' +
+          '<button type="button" class="btn-action btn-gold" data-action="close-modal">Close</button>'
+        );
+      }
+
+      function openBookingModal(tid, user) {
+        var t = state.tournaments.find(function (x) { return x && x.id === tid; });
+        if (!t || !user) return;
+        var isPaid = Number(t.entryFee || 0) > 0;
+        var nextSlot = ((t.bookedSquads && t.bookedSquads.length) || 0) + 1;
+        var saved = user.team || { teamName: "", members: [] };
+        var m1 = (saved.members && saved.members[0]) || { ign: "", uid: "" };
+        var m2 = (saved.members && saved.members[1]) || { ign: "", uid: "" };
+        var m3 = (saved.members && saved.members[2]) || { ign: "", uid: "" };
+        var upiUrl = makeUpiUrl(t.entryFee, t.title + " - Slot #" + nextSlot, "upi");
+        var intentUrl = makeUpiUrl(t.entryFee, t.title + " - Slot #" + nextSlot, "intent");
+        var warnText = getPaymentWarning();
+
+        ui.bookUpiLaunched = false;
+        ui.draftBookProof = "";
+
+        showModal(
+          '<div class="flex justify-between items-center mb-2">' +
+            '<div>' +
+              '<span class="tag-pill ' + (isPaid ? 'tag-gold' : 'tag-green') + '">' + (isPaid ? ('PAID ENTRY • SLOT #' + nextSlot) : ('FREE ENTRY • SLOT #' + nextSlot)) + '</span>' +
+              '<div class="text-base font-black mt-0.5">' + esc(t.title) + '</div>' +
+            '</div>' +
+            '<button type="button" class="w-8 h-8 rounded-lg border border-slate-700 bg-[#0d111b] text-xs font-black" data-action="close-modal">✕</button>' +
+          '</div>' +
+
+          '<form id="book-slot-form">' +
+            '<input type="hidden" name="tourId" value="' + esc(t.id) + '" />' +
+            '<div class="mb-2"><label class="field-label">Squad Name *</label><input type="text" name="teamName" class="field-input" value="' + esc(saved.teamName || "") + '" placeholder="Enter Squad Name" required /></div>' +
+            '<div class="bg-[#0d111b] border border-slate-800 rounded-xl p-2 mb-2 text-xs"><strong>Player 1 (Captain):</strong> ' + esc(user.ign) + ' • UID: <span class="text-green-400">' + esc(user.uid) + '</span></div>' +
+            '<div class="grid grid-cols-2 gap-1.5 mb-1.5"><div><label class="field-label">Player 2 Name *</label><input type="text" name="m1Ign" class="field-input" value="' + esc(m1.ign) + '" placeholder="Player 2 IGN" required /></div><div><label class="field-label">Player 2 UID (8–14) *</label><input type="text" name="m1Uid" inputmode="numeric" pattern="[0-9]{8,14}" maxlength="14" class="field-input" value="' + esc(m1.uid) + '" placeholder="8–14 digits" required /></div></div>' +
+            '<div class="grid grid-cols-2 gap-1.5 mb-1.5"><div><label class="field-label">Player 3 Name *</label><input type="text" name="m2Ign" class="field-input" value="' + esc(m2.ign) + '" placeholder="Player 3 IGN" required /></div><div><label class="field-label">Player 3 UID (8–14) *</label><input type="text" name="m2Uid" inputmode="numeric" pattern="[0-9]{8,14}" maxlength="14" class="field-input" value="' + esc(m2.uid) + '" placeholder="8–14 digits" required /></div></div>' +
+            '<div class="grid grid-cols-2 gap-1.5 mb-2.5"><div><label class="field-label">Player 4 Name *</label><input type="text" name="m3Ign" class="field-input" value="' + esc(m3.ign) + '" placeholder="Player 4 IGN" required /></div><div><label class="field-label">Player 4 UID (8–14) *</label><input type="text" name="m3Uid" inputmode="numeric" pattern="[0-9]{8,14}" maxlength="14" class="field-input" value="' + esc(m3.uid) + '" placeholder="8–14 digits" required /></div></div>' +
+
+            (isPaid ? (
+              '<div class="card-gold p-2.5 mb-2.5">' +
+                '<div class="warning-card">' + esc(warnText) + '</div>' +
+                '<div class="bg-white rounded-xl p-2 text-center mb-2">' +
+                  '<img src="' + esc(state.config.qrImageUrl) + '" alt="UPI QR" class="w-36 h-36 object-contain mx-auto block" onerror="this.style.display=\'none\'" />' +
+                  '<button type="button" class="btn-action mt-1.5" style="min-height:32px;font-size:11px;" data-action="book-upi-initiated">✓ I Scanned Official QR</button>' +
+                '</div>' +
+                '<div class="text-xs mb-2">Entry Fee: <strong class="text-amber-400">₹' + t.entryFee + '</strong> • UPI: <strong class="text-green-400">' + esc(state.config.upiId) + '</strong></div>' +
+                '<a href="' + esc(upiUrl) + '" target="_top" class="btn-action btn-green mb-2" data-action="book-upi-initiated" data-upi-url="' + esc(upiUrl) + '" data-intent-url="' + esc(intentUrl) + '">📲 Step 1: Pay ₹' + t.entryFee + ' via Mobile UPI App</a>' +
+
+                '<div id="book-proof-section" style="display:none;" class="bg-[#0d111b] border border-emerald-500/45 rounded-xl p-2.5 mt-1.5">' +
+                  '<div class="text-[10.5px] font-black text-green-400 mb-1.5">STEP 2: ENTER 12-DIGIT UTR FROM YOUR UPI APP</div>' +
+                  '<div class="mb-2"><label class="field-label">12-Digit UTR / Transaction Ref No *</label><input type="text" id="book-utr-input" name="utr" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" class="field-input" placeholder="e.g. 432981746512" /></div>' +
+                  '<div><label class="field-label">Payment Success Screenshot (Optional)</label><input type="file" id="book-proof-file" accept="image/*" class="field-input" style="padding:7px;" /></div>' +
+                '</div>' +
+              '</div>'
+            ) : '') +
+
+            '<button type="submit" id="book-submit-btn" class="btn-action btn-gold" ' + (isPaid ? 'disabled' : '') + '>' +
+              (isPaid ? "🔒 Tap 'Pay via Mobile UPI App' or 'I Scanned QR' First" : ("Confirm & Lock Free Slot #" + nextSlot)) +
+            '</button>' +
+          '</form>'
+        );
+      }
+
+      /* ======================================================================
+         11. 5-TAB DOCK & MAIN SHELL RENDERER
+      ====================================================================== */
+      function renderBottomDock(user) {
+        var isAdmin = user && user.role === "admin";
+        var tabs = isAdmin
+          ? [
+              ["home", "🏠", "Home"],
+              ["tournaments", "🏆", "Tournaments"],
+              ["admin", "⚡", "Admin"],
+              ["wallet", "💼", "Wallet"],
+              ["profile", "👤", "Profile"]
+            ]
+          : [
+              ["home", "🏠", "Home"],
+              ["tournaments", "🏆", "Tournaments"],
+              ["matches", "🎮", "Matches"],
+              ["wallet", "💼", "Wallet"],
+              ["profile", "👤", "Profile"]
+            ];
+
+        return '<nav class="bottom-dock" aria-label="Bottom Navigation">' +
+          tabs.map(function (t) {
+            return '<button type="button" class="dock-item' + (ui.activeTab === t[0] ? ' active' : '') + '" data-action="nav" data-tab="' + t[0] + '">' +
+              '<span class="text-base leading-none">' + t[1] + '</span>' +
+              '<span>' + t[2] + '</span>' +
+            '</button>';
+          }).join("") +
+        '</nav>';
+      }
+
+      function renderApp() {
+        try {
+          var app = document.getElementById("app");
+          if (!app) return;
+          var user = getActiveUser();
+          if (!user) {
+            app.innerHTML = renderAuthScreen();
+            return;
+          }
+          if (ui.activeTab === "admin" && user.role !== "admin") {
+            ui.activeTab = "home";
+          }
+          var content = "";
+          if (ui.activeTab === "tournaments") content = renderTournamentsTab(user);
+          else if (ui.activeTab === "matches") content = renderMatchesTab(user);
+          else if (ui.activeTab === "wallet") content = renderWalletTab(user);
+          else if (ui.activeTab === "profile") content = renderProfileTab(user);
+          else if (ui.activeTab === "admin") content = renderAdminTab(user);
+          else content = renderHomeTab(user);
+
+          app.innerHTML = renderHeader(user) + content + renderBottomDock(user);
+        } catch (_) {
+          try {
+            var safeApp = document.getElementById("app");
+            if (safeApp) {
+              safeApp.innerHTML =
+                '<div class="p-3.5"><div class="card-gold">' +
+                '<div class="text-base font-black text-amber-400">BANGLA UNITY</div>' +
+                '<div class="text-xs text-slate-300 my-1.5">View recovered cleanly. Tap below to reload.</div>' +
+                '<button type="button" class="btn-action btn-gold" data-action="recover-ui">Reload Arena</button>' +
+                '</div></div>';
+            }
+          } catch (__) {}
+        }
+      }
+
+      /* ======================================================================
+         12. DELEGATED LISTENERS (TOUCH SWIPE, FILE UPLOADS, INPUTS, CLICKS, FORMS)
+      ====================================================================== */
+      var swipeStartX = 0;
+      document.addEventListener("touchstart", function (e) {
+        try {
+          var box = e.target && e.target.closest ? e.target.closest("#banner-carousel") : null;
+          if (box && e.touches && e.touches[0]) swipeStartX = e.touches[0].clientX;
+        } catch (_) {}
+      }, { passive: true });
+
+      document.addEventListener("touchend", function (e) {
+        try {
+          if (!swipeStartX) return;
+          var box = e.target && e.target.closest ? e.target.closest("#banner-carousel") : null;
+          if (box && e.changedTouches && e.changedTouches[0]) {
+            var dx = e.changedTouches[0].clientX - swipeStartX;
+            if (Math.abs(dx) > 36 && state.banners.length > 1) {
+              ui.bannerIndex = dx < 0
+                ? (ui.bannerIndex + 1) % state.banners.length
+                : (ui.bannerIndex - 1 + state.banners.length) % state.banners.length;
+              renderApp();
+            }
+          }
+        } catch (_) {}
+        swipeStartX = 0;
+      }, { passive: true });
+
+      document.addEventListener("change", function (e) {
+        try {
+          var inp = e.target;
+          if (!inp || inp.type !== "file" || !inp.files || !inp.files[0]) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var dataUrl = String((ev && ev.target && ev.target.result) || "");
+            if (inp.id === "wallet-proof-file") ui.draftWalletProof = dataUrl;
+            else if (inp.id === "book-proof-file") ui.draftBookProof = dataUrl;
+            else if (inp.id === "admin-banner-file") ui.draftBannerImg = dataUrl;
+            else if (inp.id === "admin-qr-file") ui.draftQrImg = dataUrl;
+            else if (inp.id === "admin-logo-file") ui.draftLogoImg = dataUrl;
+            notifyToast("Photo selected!");
+          };
+          reader.readAsDataURL(inp.files[0]);
+        } catch (_) {}
+      });
+
+      document.addEventListener("input", function (e) {
+        try {
+          var el = e.target;
+          if (!el) return;
+          if (el.id === "upi-pay-amount") {
+            var amt = Math.max(1, Number(el.value || 50));
+            ui.upiDraftAmount = amt;
+            var btn = document.getElementById("open-upi-apps-btn");
+            if (btn) {
+              var payer = (document.getElementById("upi-pay-name") && document.getElementById("upi-pay-name").value) || ui.upiDraftPayer || "Player";
+              var uUrl = makeUpiUrl(amt, "BANGLA UNITY - " + payer, "upi");
+              var iUrl = makeUpiUrl(amt, "BANGLA UNITY - " + payer, "intent");
+              btn.setAttribute("href", uUrl);
+              btn.setAttribute("data-upi-url", uUrl);
+              btn.setAttribute("data-intent-url", iUrl);
+            }
+          } else if (el.id === "upi-pay-name") {
+            ui.upiDraftPayer = String(el.value || "");
+          } else if (el.id === "lb-tour-title") {
+            ui.draftLbTitle = String(el.value || "");
+          } else if (el.id === "lb-prize-pool") {
+            ui.draftLbPrizePool = Math.max(0, Number(el.value || 0));
+          } else if (el.hasAttribute("data-lb-field")) {
+            var rIdx = Number(el.getAttribute("data-ridx"));
+            var field = el.getAttribute("data-lb-field");
+            if (!isNaN(rIdx) && ui.draftLbRows[rIdx]) {
+              var row = ui.draftLbRows[rIdx];
+              if (field === "rankNum") {
+                row.rankNum = Math.max(1, parseInt(el.value, 10) || 1);
+                row.placePts = getPlacementPts(row.rankNum);
+              } else if (field === "killsCount") {
+                row.killsCount = Math.max(0, parseInt(el.value, 10) || 0);
+              } else if (field === "prize") {
+                row.prize = Math.max(0, Number(el.value || 0));
+              } else {
+                row[field] = String(el.value || "");
+              }
+              row.totalPts = Number(row.placePts || 0) + Number(row.killsCount || 0);
+              var totEl = document.getElementById("lb-tot-" + rIdx);
+              if (totEl) totEl.value = row.totalPts;
+            }
+          } else if (el.id === "admin-banner-preset") {
+            var hInp = document.getElementById("admin-banner-height");
+            if (hInp) hInp.value = el.value === "compact" ? 135 : el.value === "tall" ? 225 : 172;
+          }
+        } catch (_) {}
+      });
+
+      document.addEventListener("click", function (e) {
+        try {
+          var overlay = document.getElementById("modal-root");
+          if (overlay && e.target === overlay) {
+            hideModal();
+            return;
+          }
+          var btn = e.target && e.target.closest ? e.target.closest("[data-action]") : null;
+          if (!btn) return;
+          var action = btn.getAttribute("data-action");
+          var user = getActiveUser();
+
+          if (action === "recover-ui") { renderApp(); return; }
+          if (action === "close-modal") { hideModal(); return; }
+          if (action === "auth-tab") { ui.authTab = btn.getAttribute("data-tab") || "login"; renderApp(); return; }
+
+          if (action === "toggle-pw") {
+            var tid = btn.getAttribute("data-target");
+            var inp = tid ? document.getElementById(tid) : null;
+            if (inp) {
+              var vis = inp.type === "password";
+              inp.type = vis ? "text" : "password";
+              ui.showPw[tid] = vis;
+              btn.innerHTML = renderEyeSvg(vis);
+            }
+            return;
+          }
+
+          if (action === "copy-text") {
+            copyTextSafe(btn.getAttribute("data-copy"), btn.getAttribute("data-label"));
+            return;
+          }
+
+          if (action === "nav") {
+            ui.activeTab = btn.getAttribute("data-tab") || "home";
+            renderApp();
+            return;
+          }
+
+          if (action === "filter-mode") {
+            ui.modeFilter = btn.getAttribute("data-mode") || "All";
+            renderApp();
+            return;
+          }
+
+          if (action === "banner-prev" && state.banners.length > 1) {
+            ui.bannerIndex = (ui.bannerIndex - 1 + state.banners.length) % state.banners.length;
+            renderApp();
+            return;
+          }
+
+          if (action === "banner-next" && state.banners.length > 1) {
+            ui.bannerIndex = (ui.bannerIndex + 1) % state.banners.length;
+            renderApp();
+            return;
+          }
+
+          if (action === "banner-dot") {
+            ui.bannerIndex = Number(btn.getAttribute("data-bidx") || 0);
+            renderApp();
+            return;
+          }
+
+          if (action === "open-notices") {
+            showModal(
+              '<div class="flex justify-between items-center mb-2.5">' +
+                '<div class="text-base font-black">📢 Arena Notifications</div>' +
+                '<button type="button" class="w-8 h-8 rounded-lg border border-slate-700 bg-[#0d111b] text-xs font-black" data-action="close-modal">✕</button>' +
+              '</div>' +
+              state.announcements.map(function (a) {
+                return '<div class="card-box mb-2">' +
+                  '<div class="flex justify-between items-center"><span class="tag-pill tag-gold">' + esc(a.tag || "NOTICE") + '</span><span class="text-[10px] text-slate-400">' + niceDate(a.createdAt) + '</span></div>' +
+                  '<div class="text-xs font-extrabold mt-1">' + esc(a.title) + '</div>' +
+                  '<div class="text-xs text-slate-300 mt-0.5">' + esc(a.message) + '</div>' +
+                '</div>';
+              }).join("") +
+              '<button type="button" class="btn-action btn-gold" data-action="close-modal">Close</button>'
+            );
+            return;
+          }
+
+          if (action === "open-details") { openDetailsModal(btn.getAttribute("data-tid"), user); return; }
+          if (action === "open-book") { openBookingModal(btn.getAttribute("data-tid"), user); return; }
+
+          if (action === "book-upi-initiated") {
+            var uUrl = btn.getAttribute("data-upi-url") || "";
+            var iUrl = btn.getAttribute("data-intent-url") || "";
+            ui.bookUpiLaunched = true;
+            var pSec = document.getElementById("book-proof-section");
+            var utrField = document.getElementById("book-utr-input");
+            var subBtn = document.getElementById("book-submit-btn");
+            if (pSec) pSec.style.display = "block";
+            if (utrField) utrField.setAttribute("required", "required");
+            if (subBtn) {
+              subBtn.disabled = false;
+              subBtn.textContent = "✓ Step 3: Send Payment Proof & Request Slot";
+            }
+            if (uUrl) {
+              e.preventDefault();
+              openMobileUpiChooser(uUrl, iUrl);
+            }
+            return;
+          }
+
+          if (action === "wallet-qr-scanned") {
+            ui.walletUpiLaunched = true;
+            renderApp();
+            return;
+          }
+
+          if (action === "launch-upi-app") {
+            var amtEl = document.getElementById("upi-pay-amount");
+            var nameEl = document.getElementById("upi-pay-name");
+            if (amtEl && amtEl.value) ui.upiDraftAmount = Math.max(1, Number(amtEl.value || 50));
+            if (nameEl && nameEl.value) ui.upiDraftPayer = String(nameEl.value || "").trim();
+            var wUpi = btn.getAttribute("data-upi-url") || makeUpiUrl(ui.upiDraftAmount, "BANGLA UNITY - " + (ui.upiDraftPayer || "Player"), "upi");
+            var wInt = btn.getAttribute("data-intent-url") || makeUpiUrl(ui.upiDraftAmount, "BANGLA UNITY - " + (ui.upiDraftPayer || "Player"), "intent");
+            ui.walletUpiLaunched = true;
+            e.preventDefault();
+            openMobileUpiChooser(wUpi, wInt);
+            setTimeout(renderApp, 350);
+            return;
+          }
+
+          if (action === "download-receipt") {
+            var rid = btn.getAttribute("data-rid");
+            var rec = state.paymentLogs.find(function (l) { return l && l.receiptId === rid; });
+            exportVerifiedReceiptPng(rec);
+            return;
+          }
+
+          if (action === "profile-sub") {
+            ui.profileSub = btn.getAttribute("data-sub") || "squad";
+            renderApp();
+            return;
+          }
+
+          if (action === "logout") {
+            clearSessionUser();
+            ui.activeTab = "home";
+            notifyToast("Signed out.");
+            renderApp();
+            return;
+          }
+
+          if (action === "admin-tab" && user && user.role === "admin") {
+            ui.adminTab = btn.getAttribute("data-atab") || "slots";
+            ui.editingTourId = "";
+            renderApp();
+            return;
+          }
+
+          if (action === "admin-goto-create" && user && user.role === "admin") {
+            ui.activeTab = "admin";
+            ui.adminTab = "create-scrim";
+            ui.editingTourId = "";
+            renderApp();
+            return;
+          }
+
+          if (action === "admin-edit-match" && user && user.role === "admin") {
+            ui.activeTab = "admin";
+            ui.editingTourId = btn.getAttribute("data-tid") || "";
+            renderApp();
+            return;
+          }
+
+          if (action === "admin-cancel-edit" && user && user.role === "admin") {
+            ui.editingTourId = "";
+            ui.adminTab = "slots";
+            renderApp();
+            return;
+          }
+
+          if (action === "admin-delete-match" && user && user.role === "admin") {
+            var delTid = btn.getAttribute("data-tid");
+            state.tournaments = state.tournaments.filter(function (t) { return t && t.id !== delTid; });
+            if (ui.editingTourId === delTid) ui.editingTourId = "";
+            persistState(true);
+            notifyToast("Scrim deleted & synced live!");
+            renderApp();
+            return;
+          }
+
+          if (action === "admin-delete-banner" && user && user.role === "admin") {
+            var bIdx = Number(btn.getAttribute("data-bidx"));
+            if (!isNaN(bIdx) && state.banners.length > 1) {
+              state.banners.splice(bIdx, 1);
+              ui.bannerIndex = 0;
+              persistState(true);
+              notifyToast("Banner removed & synced!");
+              renderApp();
+            }
+            return;
+          }
+
+          if (action === "lb-add-row" && user && user.role === "admin") {
+            var nextRk = ui.draftLbRows.length + 1;
+            var pts = getPlacementPts(nextRk);
+            ui.draftLbRows.push({
+              rankNum: nextRk,
+              teamName: "",
+              playerName: "",
+              killsCount: 0,
+              placePts: pts,
+              totalPts: pts,
+              prize: 0
+            });
+            renderApp();
+            return;
+          }
+
+          if (action === "lb-remove-row" && user && user.role === "admin") {
+            var remIdx = Number(btn.getAttribute("data-ridx"));
+            if (!isNaN(remIdx) && ui.draftLbRows.length > 1) {
+              ui.draftLbRows.splice(remIdx, 1);
+              renderApp();
+            }
+            return;
+          }
+
+          if (action === "lb-reset" && user && user.role === "admin") {
+            ui.editingLbId = "";
+            ui.draftLbTitle = (state.tournaments[0] && state.tournaments[0].title) || "";
+            ui.draftLbPrizePool = 1000;
+            ui.draftLbRows = newLeaderboardDraftRows();
+            renderApp();
+            return;
+          }
+
+          if (action === "lb-edit" && user && user.role === "admin") {
+            var lbId = btn.getAttribute("data-lbid");
+            var found = state.leaderboards.find(function (l) { return l && l.id === lbId; });
+            if (found) {
+              ui.editingLbId = found.id;
+              ui.draftLbTitle = found.tournamentTitle;
+              ui.draftLbPrizePool = Number(found.prizePool || 0);
+              ui.draftLbRows = (found.entries || []).map(function (ent, idx) {
+                var rNum = Math.max(1, parseInt(ent.rankNum, 10) || (idx + 1));
+                var kCnt = Math.max(0, parseInt(ent.killsCount, 10) || 0);
+                var pPts = ent.placePts !== undefined ? Number(ent.placePts) : getPlacementPts(rNum);
+                return {
+                  rankNum: rNum,
+                  teamName: ent.teamName || "",
+                  playerName: ent.playerName || "",
+                  killsCount: kCnt,
+                  placePts: pPts,
+                  totalPts: pPts + kCnt,
+                  prize: Number(ent.prize || 0)
+                };
+              });
+              renderApp();
+            }
+            return;
+          }
+
+          if (action === "lb-delete" && user && user.role === "admin") {
+            var delLb = btn.getAttribute("data-lbid");
+            state.leaderboards = state.leaderboards.filter(function (l) { return l && l.id !== delLb; });
+            if (ui.editingLbId === delLb) ui.editingLbId = "";
+            persistState(true);
+            notifyToast("Leaderboard deleted & synced!");
+            renderApp();
+            return;
+          }
+
+          if (action === "admin-verify-pay" && user && user.role === "admin") {
+            var pid = btn.getAttribute("data-pid");
+            var dec = btn.getAttribute("data-decision");
+            var log = state.paymentLogs.find(function (l) { return l && l.id === pid; });
+            if (!log || log.status !== "pending") return;
+
+            if (dec === "verified") {
+              log.status = "verified";
+              log.verifiedAt = Date.now();
+              if (log.tournamentId) {
+                var tour = state.tournaments.find(function (t) { return t && t.id === log.tournamentId; });
+                if (tour) {
+                  tour.pendingBookings = (tour.pendingBookings || []).filter(function (pb) {
+                    return !(pb && pb.userId === log.userId && pb.utr === log.utr);
+                  });
+                  var already = (tour.bookedSquads || []).some(function (sq) { return sq && sq.userId === log.userId; });
+                  if (!already) {
+                    var slotNum = (tour.bookedSquads || []).length + 1;
+                    log.slotNo = slotNum;
+                    tour.bookedSquads.push({
+                      slotNo: slotNum,
+                      userId: log.userId,
+                      teamName: log.teamName || "Verified Squad",
+                      captainIgn: log.captainIgn || log.captainName,
+                      captainUid: log.captainUid || "",
+                      members: log.members || [],
+                      utr: log.utr,
+                      bookedAt: Date.now()
+                    });
+                  }
+                }
+              } else {
+                var pUser = state.users.find(function (u) { return u && u.id === log.userId; });
+                if (pUser) pUser.depositBal = Number(pUser.depositBal || 0) + Number(log.amount || 0);
+              }
+              persistState(true);
+              notifyToast("Payment confirmed! Slot # & Verified Receipt unlocked live.");
+            } else {
+              log.status = "rejected";
+              if (log.tournamentId) {
+                var rTour = state.tournaments.find(function (t) { return t && t.id === log.tournamentId; });
+                if (rTour) {
+                  rTour.pendingBookings = (rTour.pendingBookings || []).filter(function (pb) {
+                    return !(pb && pb.userId === log.userId && pb.utr === log.utr);
+                  });
+                }
+              }
+              persistState(true);
+              notifyToast("Payment rejected.", "warn");
+            }
+            renderApp();
+            return;
+          }
+
+          if (action === "admin-wallet-req" && user && user.role === "admin") {
+            var reqId = btn.getAttribute("data-reqid");
+            var wDec = btn.getAttribute("data-decision");
+            var req = state.walletRequests.find(function (r) { return r && r.id === reqId; });
+            if (!req || req.status !== "pending") return;
+            req.status = wDec;
+            if (wDec === "rejected") {
+              var wUser = state.users.find(function (u) { return u && u.id === req.userId; });
+              if (wUser) wUser.winBal = Number(wUser.winBal || 0) + Number(req.amount || 0);
+            }
+            persistState(true);
+            notifyToast(wDec === "approved" ? "Withdrawal marked paid!" : "Withdrawal rejected & Winnings refunded.");
+            renderApp();
+            return;
+          }
+        } catch (_) {}
+      });
+
+      document.addEventListener("submit", function (e) {
+        try {
+          var form = e.target;
+          if (!form || !form.id) return;
+          e.preventDefault();
+          var fd = new FormData(form);
+          var user = getActiveUser();
+
+          if (form.id === "login-form") {
+            var email = String(fd.get("email") || "").trim().toLowerCase();
+            var pw = String(fd.get("password") || "");
+            var aEmail = String(state.config.adminEmail || DEFAULT_ADMIN_EMAIL).trim().toLowerCase();
+            var aPass = String(state.config.adminPassword || DEFAULT_ADMIN_PASS);
+
+            if (email === aEmail && pw === aPass) {
+              var adminUser = state.users.find(function (u) { return u && String(u.email || "").toLowerCase() === aEmail; });
+              if (!adminUser) {
+                adminUser = {
+                  id: "user-admin-1",
+                  name: "HNX MXCRO Admin",
+                  email: state.config.adminEmail,
+                  password: aPass,
+                  ign: "HNX MXCRO",
+                  uid: DEFAULT_ORGANIZER_UID,
+                  role: "admin",
+                  depositBal: 0,
+                  winBal: 0,
+                  team: { teamName: "HNX UNITY", members: [] }
+                };
+                state.users.unshift(adminUser);
+              }
+              adminUser.role = "admin";
+              saveSessionUser(adminUser);
+              persistState(true);
+              notifyToast("Welcome back, Organiser!");
+              renderApp();
+              return;
+            }
+
+            var player = state.users.find(function (u) {
+              return u && String(u.email || "").trim().toLowerCase() === email && String(u.password || "") === pw;
+            });
+            if (!player) {
+              notifyToast("Invalid Email or Password. Use the eye icon to verify.", "error");
+              return;
+            }
+            saveSessionUser(player);
+            notifyToast("Signed in as " + player.ign + "!");
+            renderApp();
+            return;
+          }
+
+          if (form.id === "register-form") {
+            var name = String(fd.get("name") || "").trim();
+            var ign = String(fd.get("ign") || "").trim();
+            var uid = String(fd.get("uid") || "").trim();
+            var regEmail = String(fd.get("email") || "").trim().toLowerCase();
+            var regPw = String(fd.get("password") || "");
+            var regCpw = String(fd.get("confirmPassword") || "");
+
+            if (name.length < 2 || ign.length < 2) {
+              notifyToast("Enter your real name and Free Fire IGN.", "error");
+              return;
+            }
+            if (!validUid(uid)) {
+              notifyToast("Free Fire UID must be 8–14 numeric digits.", "error");
+              return;
+            }
+            if (regPw.length < 6 || regPw !== regCpw) {
+              notifyToast("Passwords must be at least 6 chars and match.", "error");
+              return;
+            }
+            if (state.users.some(function (u) { return u && (String(u.email || "").toLowerCase() === regEmail || String(u.uid || "") === uid); })) {
+              notifyToast("Email or Free Fire UID is already registered.", "error");
+              return;
+            }
+
+            var created = {
+              id: "user-" + Date.now(),
+              name: name,
+              email: regEmail,
+              password: regPw,
+              ign: ign,
+              uid: uid,
+              role: "player",
+              depositBal: 0,
+              winBal: 0,
+              team: { teamName: "", members: [] }
+            };
+            state.users.push(created);
+            saveSessionUser(created);
+            persistState(true);
+            notifyToast("Account created! Welcome to BANGLA UNITY.");
+            renderApp();
+            return;
+          }
+
+          if (!user) return;
+
+          if (form.id === "save-team-form") {
+            var tName = String(fd.get("teamName") || "").trim();
+            var m1Ign = String(fd.get("m1Ign") || "").trim();
+            var m1Uid = String(fd.get("m1Uid") || "").trim();
+            var m2Ign = String(fd.get("m2Ign") || "").trim();
+            var m2Uid = String(fd.get("m2Uid") || "").trim();
+            var m3Ign = String(fd.get("m3Ign") || "").trim();
+            var m3Uid = String(fd.get("m3Uid") || "").trim();
+
+            if (tName.length < 2 || m1Ign.length < 2 || m2Ign.length < 2 || m3Ign.length < 2) {
+              notifyToast("Enter Squad Name and all 3 teammates' names.", "error");
+              return;
+            }
+            if (!validUid(m1Uid) || !validUid(m2Uid) || !validUid(m3Uid)) {
+              notifyToast("All 3 teammate UIDs must be 8–14 numeric digits.", "error");
+              return;
+            }
+            if (new Set([String(user.uid), m1Uid, m2Uid, m3Uid]).size !== 4) {
+              notifyToast("All 4 squad players must have unique UIDs.", "error");
+              return;
+            }
+            user.team = {
+              teamName: tName,
+              members: [
+                { ign: m1Ign, uid: m1Uid },
+                { ign: m2Ign, uid: m2Uid },
+                { ign: m3Ign, uid: m3Uid }
+              ]
+            };
+            persistState(true);
+            notifyToast("4-Player Squad saved!");
+            renderApp();
+            return;
+          }
+
+          if (form.id === "book-slot-form") {
+            var tourId = String(fd.get("tourId") || "");
+            var tour = state.tournaments.find(function (t) { return t && t.id === tourId; });
+            if (!tour) return;
+
+            var bTeam = String(fd.get("teamName") || "").trim();
+            var bm1Ign = String(fd.get("m1Ign") || "").trim();
+            var bm1Uid = String(fd.get("m1Uid") || "").trim();
+            var bm2Ign = String(fd.get("m2Ign") || "").trim();
+            var bm2Uid = String(fd.get("m2Uid") || "").trim();
+            var bm3Ign = String(fd.get("m3Ign") || "").trim();
+            var bm3Uid = String(fd.get("m3Uid") || "").trim();
+
+            if (bTeam.length < 2 || bm1Ign.length < 2 || bm2Ign.length < 2 || bm3Ign.length < 2) {
+              notifyToast("Enter Squad Name and all 3 teammates' names.", "error");
+              return;
+            }
+            if (!validUid(bm1Uid) || !validUid(bm2Uid) || !validUid(bm3Uid)) {
+              notifyToast("All 3 teammate UIDs must be 8–14 numeric digits.", "error");
+              return;
+            }
+            if (new Set([String(user.uid), bm1Uid, bm2Uid, bm3Uid]).size !== 4) {
+              notifyToast("All 4 squad players must have unique UIDs.", "error");
+              return;
+            }
+
+            var members = [
+              { ign: bm1Ign, uid: bm1Uid },
+              { ign: bm2Ign, uid: bm2Uid },
+              { ign: bm3Ign, uid: bm3Uid }
+            ];
+            user.team = { teamName: bTeam, members: members };
+
+            var isPaidTour = Number(tour.entryFee || 0) > 0;
+            if (!isPaidTour) {
+              if ((tour.bookedSquads || []).length >= Number(tour.totalSlots || 12)) {
+                notifyToast("Slots are full.", "error");
+                return;
+              }
+              var slotNo = (tour.bookedSquads || []).length + 1;
+              tour.bookedSquads.push({
+                slotNo: slotNo,
+                userId: user.id,
+                teamName: bTeam,
+                captainIgn: user.ign,
+                captainUid: user.uid,
+                members: members,
+                utr: "FREE-ENTRY",
+                bookedAt: Date.now()
+              });
+              persistState(true);
+              hideModal();
+              ui.activeTab = "matches";
+              notifyToast("Free Slot #" + slotNo + " confirmed & synced live!");
+              renderApp();
+              return;
+            }
+
+            if (!ui.bookUpiLaunched) {
+              notifyToast("Tap 'Pay via Mobile UPI App' or 'I Scanned Official QR' first.", "warn");
+              return;
+            }
+            var utr = String(fd.get("utr") || "").trim();
+            if (!validUtr(utr)) {
+              notifyToast("Enter a valid 12-digit UTR / Transaction Ref No.", "error");
+              return;
+            }
+            if (duplicateUtr(utr)) {
+              notifyToast("This 12-digit UTR was already submitted.", "error");
+              return;
+            }
+
+            tour.pendingBookings = tour.pendingBookings || [];
+            tour.pendingBookings.push({
+              userId: user.id,
+              teamName: bTeam,
+              captainIgn: user.ign,
+              captainUid: user.uid,
+              members: members,
+              amount: Number(tour.entryFee),
+              utr: utr,
+              createdAt: Date.now()
+            });
+            state.paymentLogs.unshift({
+              id: "pay-" + Date.now(),
+              receiptId: "BU-" + String(Date.now()).slice(-6),
+              userId: user.id,
+              tournamentId: tour.id,
+              tournamentTitle: tour.title,
+              teamName: bTeam,
+              captainName: user.name,
+              captainIgn: user.ign,
+              captainUid: user.uid,
+              members: members,
+              amount: Number(tour.entryFee),
+              utr: utr,
+              proofImage: ui.draftBookProof || "",
+              status: "pending",
+              createdAt: Date.now()
+            });
+            ui.bookUpiLaunched = false;
+            ui.draftBookProof = "";
+            persistState(true);
+            hideModal();
+            ui.activeTab = "matches";
+            notifyToast("Payment proof sent to Admin! Slot # locks upon confirmation.");
+            renderApp();
+            return;
+          }
+
+          if (form.id === "wallet-utr-form") {
+            if (!ui.walletUpiLaunched) {
+              notifyToast("Tap Step 1 UPI App or Scanned QR first.", "warn");
+              return;
+            }
+            var wUtr = String(fd.get("utr") || "").trim();
+            if (!validUtr(wUtr)) {
+              notifyToast("Enter a valid 12-digit UTR / Transaction Ref No.", "error");
+              return;
+            }
+            if (duplicateUtr(wUtr)) {
+              notifyToast("Duplicate UTR rejected.", "error");
+              return;
+            }
+            var wAmt = Math.max(1, Number(ui.upiDraftAmount || 50));
+            var wPayer = String(ui.upiDraftPayer || user.name || "Player").trim();
+            state.paymentLogs.unshift({
+              id: "pay-" + Date.now(),
+              receiptId: "BU-" + String(Date.now()).slice(-6),
+              userId: user.id,
+              tournamentId: "",
+              tournamentTitle: "Wallet Top-up",
+              teamName: (user.team && user.team.teamName) || "Player Wallet",
+              captainName: wPayer,
+              captainIgn: user.ign,
+              captainUid: user.uid,
+              amount: wAmt,
+              utr: wUtr,
+              proofImage: ui.draftWalletProof || "",
+              status: "pending",
+              createdAt: Date.now()
+            });
+            ui.walletUpiLaunched = false;
+            ui.draftWalletProof = "";
+            persistState(true);
+            notifyToast("Payment proof sent to Admin for verification!");
+            renderApp();
+            return;
+          }
+
+          if (form.id === "withdraw-form") {
+            var minW = Math.max(1, Number(state.config.minWithdrawAmount || 50));
+            var reqAmt = Number(fd.get("amount") || 0);
+            var reqUpi = String(fd.get("upiId") || "").trim();
+            if (reqAmt < minW) {
+              notifyToast("Minimum withdrawal is ₹" + minW + ".", "error");
+              return;
+            }
+            if (reqAmt > Number(user.winBal || 0)) {
+              notifyToast("Insufficient Winnings balance.", "error");
+              return;
+            }
+            if (reqUpi.indexOf("@") === -1) {
+              notifyToast("Enter a valid UPI ID (e.g. name@upi).", "error");
+              return;
+            }
+            user.winBal = Number(user.winBal || 0) - reqAmt;
+            state.walletRequests.unshift({
+              id: "wreq-" + Date.now(),
+              userId: user.id,
+              userName: user.name,
+              amount: reqAmt,
+              upiId: reqUpi,
+              status: "pending",
+              createdAt: Date.now()
+            });
+            persistState(true);
+            notifyToast("Withdrawal request submitted (₹" + reqAmt + " held).");
+            renderApp();
+            return;
+          }
+
+          if (form.id === "change-pw-form") {
+            var newPw = String(fd.get("newPassword") || "");
+            if (newPw.length < 6) {
+              notifyToast("Password must be at least 6 characters.", "error");
+              return;
+            }
+            user.password = newPw;
+            persistState(true);
+            notifyToast("Password updated!");
+            renderApp();
+            return;
+          }
+
+          if (form.id === "report-form") {
+            state.reports.unshift({
+              id: "rep-" + Date.now(),
+              reporterName: user.name,
+              suspectUid: String(fd.get("suspectUid") || "").trim(),
+              reason: String(fd.get("reason") || "").trim(),
+              createdAt: Date.now()
+            });
+            persistState(true);
+            notifyToast("Report sent to Admin!");
+            renderApp();
+            return;
+          }
+
+          if (user.role === "admin") {
+            if (form.id === "admin-tour-form") {
+              var editId = String(fd.get("tourId") || "");
+              var mins = Math.max(1, Number(fd.get("startsInMins") || 60));
+              var payload = {
+                title: String(fd.get("title") || "").trim(),
+                mode: String(fd.get("mode") || "BR Ranked").trim(),
+                format: String(fd.get("format") || "SQUAD").trim(),
+                map: String(fd.get("map") || "Bermuda").trim(),
+                scheduleText: String(fd.get("scheduleText") || "Tonight").trim(),
+                startTimeMs: Date.now() + mins * 60 * 1000,
+                prizePool: Math.max(0, Number(fd.get("prizePool") || 0)),
+                perKill: Math.max(0, Number(fd.get("perKill") || 0)),
+                entryFee: Math.max(0, Number(fd.get("entryFee") || 0)),
+                totalSlots: Math.max(2, Number(fd.get("totalSlots") || 12)),
+                roomId: String(fd.get("roomId") || "").trim(),
+                roomPass: String(fd.get("roomPass") || "").trim()
+              };
+              if (editId) {
+                var target = state.tournaments.find(function (t) { return t && t.id === editId; });
+                if (target) Object.assign(target, payload);
+                ui.editingTourId = "";
+              } else {
+                state.tournaments.unshift(Object.assign({
+                  id: "tour-" + Date.now(),
+                  isLive: false,
+                  bookedSquads: [],
+                  pendingBookings: []
+                }, payload));
+              }
+              ui.adminTab = "slots";
+              persistState(true);
+              notifyToast("Scrim published & synced live to all players!");
+              renderApp();
+              return;
+            }
+
+            if (form.id === "admin-lb-form") {
+              var lbTitle = String(fd.get("tournamentTitle") || "").trim();
+              var lbPool = Math.max(0, Number(fd.get("prizePool") || 0));
+              if (!lbTitle) {
+                notifyToast("Enter Tournament Name.", "error");
+                return;
+              }
+              var entries = ui.draftLbRows.map(function (row, idx) {
+                var rNum = Math.max(1, parseInt(row.rankNum, 10) || (idx + 1));
+                var kCnt = Math.max(0, parseInt(row.killsCount, 10) || 0);
+                var pPts = getPlacementPts(rNum);
+                return {
+                  rankNum: rNum,
+                  rank: ordinalRank(rNum),
+                  teamName: String(row.teamName || "").trim(),
+                  playerName: String(row.playerName || "").trim(),
+                  killsCount: kCnt,
+                  placePts: pPts,
+                  killPts: kCnt,
+                  totalPts: pPts + kCnt,
+                  prize: Math.max(0, Number(row.prize || 0))
+                };
+              }).filter(function (ent) { return ent.teamName && ent.playerName; });
+
+              if (entries.length === 0) {
+                notifyToast("Enter at least one Team Name and Captain Name.", "error");
+                return;
+              }
+              entries.sort(function (a, b) {
+                if (b.totalPts !== a.totalPts) return b.totalPts - a.totalPts;
+                return a.rankNum - b.rankNum;
+              });
+
+              if (ui.editingLbId) {
+                var ex = state.leaderboards.find(function (l) { return l && l.id === ui.editingLbId; });
+                if (ex) {
+                  ex.tournamentTitle = lbTitle;
+                  ex.prizePool = lbPool;
+                  ex.entries = entries;
+                  ex.updatedAt = Date.now();
+                }
+              } else {
+                state.leaderboards.unshift({
+                  id: "lb-" + Date.now(),
+                  tournamentTitle: lbTitle,
+                  prizePool: lbPool,
+                  entries: entries,
+                  updatedAt: Date.now()
+                });
+              }
+              ui.editingLbId = "";
+              ui.draftLbTitle = "";
+              ui.draftLbPrizePool = 1000;
+              ui.draftLbRows = newLeaderboardDraftRows();
+              persistState(true);
+              notifyToast("Point table published live to all players!");
+              renderApp();
+              return;
+            }
+
+            if (form.id === "admin-notify-form") {
+              state.announcements.unshift({
+                id: "ann-" + Date.now(),
+                tag: String(fd.get("tag") || "NOTICE"),
+                title: String(fd.get("title") || "").trim(),
+                message: String(fd.get("message") || "").trim(),
+                createdAt: Date.now()
+              });
+              persistState(true);
+              notifyToast("Notification pushed live!");
+              renderApp();
+              return;
+            }
+
+            if (form.id === "admin-qr-upi-form") {
+              state.config.upiId = String(fd.get("upiId") || "").trim();
+              state.config.paymentWarningText = String(fd.get("paymentWarningText") || "").trim() || DEFAULT_PAYMENT_WARNING;
+              if (ui.draftQrImg) {
+                state.config.qrImageUrl = ui.draftQrImg;
+                ui.draftQrImg = "";
+              } else if (fd.get("qrImageUrl")) {
+                state.config.qrImageUrl = String(fd.get("qrImageUrl") || "").trim();
+              }
+              persistState(true);
+              notifyToast("QR, UPI & Warning updated live!");
+              renderApp();
+              return;
+            }
+
+            if (form.id === "admin-banner-size-form") {
+              state.config.bannerPreset = String(fd.get("bannerPreset") || "standard");
+              state.config.bannerHeightPx = Math.max(110, Math.min(340, Number(fd.get("bannerHeightPx") || 172)));
+              persistState(true);
+              notifyToast("Banner size updated live!");
+              renderApp();
+              return;
+            }
+
+            if (form.id === "admin-add-banner-form") {
+              var bImg = ui.draftBannerImg || String(fd.get("imageUrl") || "").trim() || "https://placehold.co/800x340/1b0916/f59e0b?text=BANGLA+UNITY";
+              state.banners.push({
+                id: "ban-" + Date.now(),
+                badge: String(fd.get("badge") || "EVENT").trim(),
+                title: String(fd.get("title") || "").trim(),
+                subtitle: String(fd.get("subtitle") || "").trim(),
+                imageUrl: bImg
+              });
+              ui.draftBannerImg = "";
+              persistState(true);
+              notifyToast("Banner added & synced live!");
+              renderApp();
+              return;
+            }
+
+            if (form.id === "admin-settings-form") {
+              state.config.appName = String(fd.get("appName") || "BANGLA UNITY").trim();
+              state.config.subtitle = String(fd.get("subtitle") || "Organised by HNX MXCRO").trim();
+              if (ui.draftLogoImg) {
+                state.config.logoUrl = ui.draftLogoImg;
+                ui.draftLogoImg = "";
+              }
+              state.config.minWithdrawAmount = Math.max(1, Number(fd.get("minWithdrawAmount") || 50));
+              state.config.igUrl = String(fd.get("igUrl") || DEFAULT_IG_URL).trim();
+              state.config.adminDetails = {
+                gameName: String(fd.get("adminGameName") || "HNX MXCRO").trim(),
+                gameUid: String(fd.get("adminGameUid") || DEFAULT_ORGANIZER_UID).trim(),
+                realName: String(fd.get("adminRealName") || "KRISHNA KANTA MALLIK").trim(),
+                location: String(fd.get("adminLocation") || "WEST BENGAL, PURBA MEDINIPUR").trim()
+              };
+              state.config.adminEmail = String(fd.get("adminEmail") || DEFAULT_ADMIN_EMAIL).trim();
+              state.config.adminPassword = String(fd.get("adminPassword") || DEFAULT_ADMIN_PASS);
+              state.config.rulesText = String(fd.get("rulesText") || state.config.rulesText);
+              persistState(true);
+              notifyToast("All settings synced live!");
+              renderApp();
+              return;
+            }
+          }
+        } catch (_) {}
+      });
+
+      /* ======================================================================
+         13. GLOBAL ERROR RECOVERY, TIMERS & ASYNC FIREBASE SDK LOADER
+      ====================================================================== */
+      window.onerror = function () {
+        try { renderApp(); } catch (_) {}
+        return true;
+      };
+
+      /* Immediate Synchronous First Paint */
+      renderApp();
+
+      /* 1-second live countdown ticker without full DOM re-render */
+      setInterval(function () {
+        try {
+          var badges = document.querySelectorAll("[data-timer-ms]");
+          for (var i = 0; i < badges.length; i++) {
+            var ms = badges[i].getAttribute("data-timer-ms");
+            badges[i].innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> ' + formatTimer(ms);
+          }
+        } catch (_) {}
+      }, 1000);
+
+      /* 3-second automatic banner rotation (pauses while typing or modal open) */
+      setInterval(function () {
+        try {
+          var modalOpen = document.getElementById("modal-root") && document.getElementById("modal-root").classList.contains("open");
+          var tag = document.activeElement && document.activeElement.tagName;
+          var isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+          if (!modalOpen && !isTyping && ui.activeTab === "home" && state.banners.length > 1) {
+            ui.bannerIndex = (ui.bannerIndex + 1) % state.banners.length;
+            var track = document.getElementById("banner-track");
+            if (track) track.style.transform = "translateX(-" + (ui.bannerIndex * 100) + "%)";
+            renderApp();
+          }
+        } catch (_) {}
+      }, 3000);
+
+      /* 4-second Firebase RTDB reconnect & sync heartbeat */
+      setInterval(function () {
+        pullLatestCloudOnce();
+      }, 4000);
+
+      /* Load Firebase v10.12.2 Compat SDKs asynchronously so slow networks never delay first paint */
+      setTimeout(function () {
+        try {
+          var appSdk = document.createElement("script");
+          appSdk.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js";
+          appSdk.async = true;
+          appSdk.onload = function () {
+            var dbSdk = document.createElement("script");
+            dbSdk.src = "https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js";
+            dbSdk.async = true;
+            dbSdk.onload = function () {
+              attachCloudListeners();
+            };
+            document.head.appendChild(dbSdk);
+          };
+          document.head.appendChild(appSdk);
+        } catch (_) {}
+      }, 150);
+    })();
+  </script>
+</body>
+</html>
